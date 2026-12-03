@@ -1,0 +1,380 @@
+/* 自律小筑 - 首页样式 */
+
+page {
+  background: #F8FAFC;
+  min-height: 100vh;
+}
+
+.index-page {
+  padding: 0 28rpx 60rpx;
+  position: relative;
+}
+
+/* 顶部渐变 */
+.bg-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 320rpx;
+  background: linear-gradient(180deg, #E0F7FA 0%, #F8FAFC 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 品牌区 */
+.brand-area {
+  position: relative;
+  z-index: 1;
+  padding: 40rpx 0 28rpx;
+  text-align: center;
+}
+
+.brand-title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #1F2937;
+  margin-bottom: 12rpx;
+}
+
+.brand-subtitle {
+  font-size: 28rpx;
+  color: #6B7280;
+}
+
+/* 日历卡片 */
+.calendar-card {
+  position: relative;
+  z-index: 1;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.month-arrow {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F3F4F6;
+}
+
+.month-arrow:active {
+  background: #E5E7EB;
+}
+
+.arrow-text {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+.month-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+/* 星期头 */
+.weekday-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.weekday-item {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #6B7280;
+  font-weight: 500;
+  padding: 8rpx 0;
+}
+
+/* 日期网格 */
+.date-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.date-cell {
+  width: calc(100% / 7);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.date-num {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #374151;
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+.date-other-month .date-num {
+  color: #D1D5DB;
+}
+
+.date-today .date-num {
+  background: #3B82F6;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.date-today-text {
+  color: #FFFFFF !important;
+}
+
+/* 选中日期样式 */
+.date-selected .date-num {
+  background: #10B981;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.3);
+}
+
+/* 已打卡日期样式 */
+.date-checked .date-num {
+  background: #10B981;
+  color: #FFFFFF;
+  font-weight: 500;
+  box-shadow: 0 2rpx 8rpx rgba(16, 185, 129, 0.2);
+}
+
+
+/* 打卡状态 */
+.checkin-status {
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.checkin-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+}
+
+.checkin-text {
+  font-size: 28rpx;
+  color: #10B981;
+  font-weight: 500;
+}
+
+.checkin-undone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkin-text-undo {
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+.checkin-btn {
+  background: #3B82F6;
+  color: #FFFFFF;
+  border: none;
+  font-size: 26rpx;
+  padding: 12rpx 32rpx;
+  border-radius: 48rpx;
+  line-height: 1.4;
+}
+
+.checkin-btn::after {
+  border: none;
+}
+
+.checkin-btn:active {
+  opacity: 0.85;
+}
+
+/* 统计卡片 2x2网格 */
+.stats-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.stats-grid .stat-card {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #3B82F6;
+  line-height: 1.2;
+}
+
+.stat-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 8rpx;
+}
+
+.stat-icon-row {
+  margin-bottom: 8rpx;
+}
+
+.stat-heart {
+  font-size: 36rpx;
+  color: #EC4899;
+}
+
+.stat-check {
+  font-size: 30rpx;
+  color: #10B981;
+  letter-spacing: 4rpx;
+}
+
+/* 颜色变体 */
+.stat-card-pink .stat-value {
+  color: #EC4899;
+}
+
+.stat-card-green .stat-value {
+  color: #10B981;
+}
+
+.stat-card-orange .stat-value {
+  color: #F59E0B;
+}
+
+/* 迷你趋势图 */
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6rpx;
+  height: 60rpx;
+  margin-top: 12rpx;
+}
+
+.mini-chart .bar {
+  flex: 1;
+  border-radius: 8rpx;
+  background: #3B82F6;
+}
+
+.bar-1 { height: 28rpx; opacity: 0.7; }
+.bar-2 { height: 38rpx; opacity: 0.75; }
+.bar-3 { height: 22rpx; opacity: 0.7; }
+.bar-4 { height: 48rpx; opacity: 0.8; }
+.bar-5 { height: 32rpx; opacity: 0.75; }
+.bar-6 { height: 52rpx; opacity: 0.85; }
+.bar-7 { height: 44rpx; opacity: 0.8; }
+
+/* 柱状图 */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6rpx;
+  height: 80rpx;
+  margin-top: 8rpx;
+}
+
+.bchart-bar {
+  flex: 1;
+  background: #F59E0B;
+  border-radius: 8rpx;
+  opacity: 0.8;
+}
+
+/* 底部提示 */
+.bottom-hint {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 48rpx 0;
+}
+
+.hint-text {
+  font-size: 22rpx;
+  color: #D1D5DB;
+}
+
+/* 弹窗样式 */
+.checkin-modal, .affirmation-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.modal-icon, .affirmation-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #007BFF15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.icon-text {
+  font-size: 48rpx;
+}
+
+.modal-title, .affirmation-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 16rpx;
+}
+
+.modal-content {
+  font-size: 28rpx;
+  color: #6B7280;
+  line-height: 1.5;
+  margin-bottom: 32rpx;
+}

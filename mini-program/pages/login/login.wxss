@@ -1,0 +1,222 @@
+/* 自律小筑 - 登录页 */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F4FD 0%, #FFFFFF 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+}
+
+/* Logo区域副标题样式 */
+.logo-sub {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+/* 登录卡片 */
+.login-card {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 验证码行 */
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 0;
+}
+
+.code-row .van-field {
+  flex: 1;
+}
+
+.code-btn {
+  flex-shrink: 0;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 28rpx;
+  border: 2rpx solid #00BFFF;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  color: #00BFFF;
+  text-align: center;
+  white-space: nowrap;
+  background: #FFFFFF;
+}
+
+.code-btn-disabled {
+  color: #CCCCCC;
+  border-color: #CCCCCC;
+}
+
+/* 协议 */
+.agreement-row {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding-left: 4rpx;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: #666666;
+  margin-left: 10rpx;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.agreement-text > text {
+  color: #666666;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.agreement-link {
+  color: #00BFFF;
+  display: inline-block;
+  padding: 4rpx 2rpx;
+  margin: 0 2rpx;
+  text-decoration: none;
+}
+
+/* 分割线 */
+.divider-row {
+  display: flex;
+  align-items: center;
+  margin: 48rpx 0 40rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2rpx;
+  background: #EEEEEE;
+}
+
+.divider-text {
+  padding: 0 24rpx;
+  font-size: 24rpx;
+  color: #999999;
+  white-space: nowrap;
+}
+
+/* 底部链接 */
+.bottom-links {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.bottom-link {
+  font-size: 24rpx;
+  color: #007AFF;
+  display: inline-block;
+  padding: 8rpx 12rpx;
+}
+
+.bottom-link-sep {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  margin: 0 12rpx;
+}
+
+/* ========== Logo标志样式 ========== */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx;
+  margin-bottom: 32rpx;
+}
+
+.logo-container {
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.logo-bg {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #007AFF, #00BFFF);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(0, 122, 255, 0.3);
+}
+
+/* 便签/笔记本图标 */
+.logo-icon {
+  width: 60rpx;
+  height: 80rpx;
+  background: #FFFFFF;
+  border-radius: 8rpx;
+  position: relative;
+  transform: rotate(-5deg);
+}
+
+/* 便签图标上的线条（模拟纸张） */
+.logo-icon::before {
+  content: '';
+  position: absolute;
+  top: 16rpx;
+  left: 10rpx;
+  right: 10rpx;
+  height: 4rpx;
+  background: rgba(0, 122, 255, 0.2);
+  border-radius: 2rpx;
+}
+
+.logo-icon::after {
+  content: '';
+  position: absolute;
+  top: 32rpx;
+  left: 10rpx;
+  right: 10rpx;
+  height: 4rpx;
+  background: rgba(0, 122, 255, 0.2);
+  border-radius: 2rpx;
+}
+
+/* 笔图标 */
+.logo-pen {
+  position: absolute;
+  right: -10rpx;
+  bottom: -10rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #FF6B6B;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+/* 笔尖 */
+.logo-pen::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+/* 品牌文字 */
+.logo-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+  letter-spacing: 2rpx;
+}

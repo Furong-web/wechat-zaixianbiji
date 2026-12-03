@@ -1,0 +1,129 @@
+/* 自律小筑 - 登录页 */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F4FD 0%, #FFFFFF 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+}
+
+/* 品牌区 */
+.brand-area {
+  text-align: center;
+  padding-top: 120rpx;
+  padding-bottom: 48rpx;
+}
+
+.brand-title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 登录卡片 */
+.login-card {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 验证码行 */
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 0;
+}
+
+.code-row .van-field {
+  flex: 1;
+}
+
+.code-btn {
+  flex-shrink: 0;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 28rpx;
+  border: 2rpx solid #00BFFF;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  color: #00BFFF;
+  text-align: center;
+  white-space: nowrap;
+  background: #FFFFFF;
+}
+
+.code-btn-disabled {
+  color: #CCCCCC;
+  border-color: #CCCCCC;
+}
+
+/* 协议 */
+.agreement-row {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding-left: 4rpx;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: #666666;
+  margin-left: 10rpx;
+  line-height: 1.6;
+}
+
+.agreement-link {
+  color: #00BFFF;
+}
+
+/* 分割线 */
+.divider-row {
+  display: flex;
+  align-items: center;
+  margin: 48rpx 0 40rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2rpx;
+  background: #EEEEEE;
+}
+
+.divider-text {
+  padding: 0 24rpx;
+  font-size: 24rpx;
+  color: #999999;
+  white-space: nowrap;
+}
+
+/* 底部链接 */
+.bottom-links {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.bottom-link {
+  font-size: 24rpx;
+  color: #007AFF;
+}
+
+.bottom-link-sep {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  margin: 0 12rpx;
+}

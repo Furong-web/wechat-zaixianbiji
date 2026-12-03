@@ -1,0 +1,154 @@
+<!-- 自律小筑 - 我的 -->
+<view class="profile-page">
+  <view class="brand-area">
+    <text class="brand-title">自律小筑</text>
+    <text class="brand-sub">打卡自律 · 收纳日程 · 随笔心情</text>
+  </view>
+
+  <view wx:if="{{!isLoggedIn}}" class="login-entry-card card" bindtap="goToLogin">
+    <view class="login-entry-left">
+      <view class="avatar-placeholder">
+        <van-icon name="contact" size="28px" color="#007BFF" />
+      </view>
+      <view class="login-entry-text">
+        <text class="login-entry-title">立即登录</text>
+        <text class="login-entry-sub">登录后享受更多功能</text>
+      </view>
+    </view>
+    <van-icon name="arrow" size="16px" color="#CCCCCC" />
+  </view>
+
+  <view wx:if="{{isLoggedIn}}" class="user-info-card card">
+    <view class="user-info-top">
+      <view class="avatar-placeholder large">
+        <van-icon name="contact" size="40px" color="#007BFF" />
+      </view>
+      <view class="user-detail">
+        <text class="user-phone">{{maskedPhone}}</text>
+        <text class="user-login-time">登录时间：{{loginTime}}</text>
+      </view>
+    </view>
+    <view class="logout-btn" bindtap="handleLogout">
+      <text class="logout-text">退出登录</text>
+    </view>
+  </view>
+
+  <view class="stats-card card">
+    <text class="section-title">数据统计</text>
+    <view class="stats-grid">
+      <view class="stat-item"><text class="stat-val">{{stats.totalNotes}}</text><text class="stat-lbl">总笔记</text></view>
+      <view class="stat-item"><text class="stat-val">{{stats.activeNotes}}</text><text class="stat-lbl">活跃</text></view>
+      <view class="stat-item"><text class="stat-val">{{stats.archivedNotes}}</text><text class="stat-lbl">归档</text></view>
+      <view class="stat-item"><text class="stat-val">{{stats.trashNotes}}</text><text class="stat-lbl">回收站</text></view>
+    </view>
+  </view>
+
+  <view class="stats-card card">
+    <text class="section-title">打卡记录</text>
+    <view class="stats-grid">
+      <view class="stat-item"><text class="stat-val blue">{{checkinStats.total}}</text><text class="stat-lbl">累计打卡</text></view>
+      <view class="stat-item"><text class="stat-val green">{{checkinStats.streak}}</text><text class="stat-lbl">连续天数</text></view>
+    </view>
+  </view>
+
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goToNotes"><text class="menu-name">我的笔记</text><text class="menu-arrow">></text></view>
+    <view class="menu-item" bindtap="goToMood"><text class="menu-name">心情记录</text><text class="menu-arrow">></text></view>
+    <view class="menu-item" bindtap="openExportHistory"><text class="menu-name">导出历史</text><text class="menu-arrow">></text></view>
+  </view>
+
+  <view class="card menu-card">
+    <view class="menu-item danger" bindtap="clearAllData"><text class="menu-name danger-text">清除所有数据</text><text class="menu-arrow">></text></view>
+  </view>
+
+  <view class="version-info">
+    <text class="ver-text">自律小筑 v2.0.0</text>
+    <text class="ver-sub">纯本地存储 · 数据安全</text>
+  </view>
+
+  <!-- 导出历史弹窗 -->
+  <view wx:if="{{showExportHistory}}" class="history-mask" catchtap="closeExportHistory">
+    <view class="history-modal" catchtap="">
+      <view class="history-header">
+        <text class="history-title">导出历史</text>
+        <view class="history-header-right">
+          <text wx:if="{{exportHistory.length > 0}}" class="history-clear" bindtap="clearAllHistory">清空</text>
+          <text class="history-close" bindtap="closeExportHistory">✕</text>
+        </view>
+      </view>
+      <scroll-view scroll-y class="history-list">
+        <view wx:if="{{exportHistory.length === 0}}" class="history-empty">
+          <text class="history-empty-text">暂无导出记录</text>
+        </view>
+        <view wx:for="{{exportHistory}}" wx:key="id" class="history-item">
+          <view class="history-item-left">
+            <view class="history-item-icon">
+              <text wx:if="{{item.type === 'word'}}" class="file-icon word">W</text>
+              <text wx:elif="{{item.type === 'markdown'}}" class="file-icon md">M</text>
+              <text wx:elif="{{item.type === 'text'}}" class="file-icon txt">T</text>
+              <text wx:elif="{{item.type === 'json'}}" class="file-icon json">{ }</text>
+              <text wx:else class="file-icon">?</text>
+            </view>
+            <view class="history-item-info">
+              <text class="history-item-name">{{item.name}}</text>
+              <text class="history-item-meta">{{item.timeStr}} · {{item.sizeStr}}</text>
+            </view>
+          </view>
+          <view class="history-item-actions">
+            <!-- 查看/下载 -->
+            <view wx:if="{{item.fileExists}}" class="icon-btn" bindtap="openHistoryFile" data-id="{{item.id}}" data-title="查看文件">📄</view>
+            <view wx:else class="icon-btn" bindtap="downloadFile" data-id="{{item.id}}" data-title="下载文件">📥</view>
+            <!-- 分享（文件存在时显示） -->
+            <view wx:if="{{item.fileExists && item.filePath}}" class="icon-btn" bindtap="openShareModal" data-id="{{item.id}}" data-title="分享">📤</view>
+            <!-- 删除 -->
+            <view class="icon-btn del" bindtap="deleteHistory" data-id="{{item.id}}" data-title="删除">🗑️</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 内容预览弹框 -->
+  <view wx:if="{{showContentPreview}}" class="preview-mask" bindtap="closeContentPreview">
+    <view class="preview-modal" catchtap="">
+      <view class="preview-header">
+        <text class="preview-title">内容预览</text>
+        <text class="preview-close" bindtap="closeContentPreview">✕</text>
+      </view>
+      <scroll-view scroll-y class="preview-scroll">
+        <text class="preview-text" user-select>{{previewContentText}}</text>
+      </scroll-view>
+      <view class="preview-footer">
+        <text class="preview-copy-btn" bindtap="copyHistoryContent" data-id="{{_previewItemId}}">📋 复制全部内容</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享弹窗 -->
+  <view wx:if="{{showShareModal}}" class="share-mask" catchtap="closeShareModal">
+    <view class="share-modal" catchtap="">
+      <view class="share-modal-header">
+        <text class="share-modal-title">分享文件</text>
+      </view>
+      <view class="share-modal-body">
+        <view class="share-options">
+          <button class="share-option-btn" open-type="share" data-id="{{_shareItemId}}">
+            <text class="share-option-icon">💬</text>
+            <text class="share-option-label">分享给朋友</text>
+          </button>
+          <view class="share-option-btn" bindtap="shareToTimeline">
+            <text class="share-option-icon">🔄</text>
+            <text class="share-option-label">分享到朋友圈</text>
+          </view>
+          <view class="share-option-btn" bindtap="copyShareFilePath">
+            <text class="share-option-icon">📋</text>
+            <text class="share-option-label">复制文件路径</text>
+          </view>
+        </view>
+      </view>
+      <view class="share-modal-footer">
+        <text class="share-cancel-btn" bindtap="closeShareModal">取消</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+/* 用户协议页面样式 */
+.agreement-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 协议标题区 */
+.agreement-header {
+  padding: 48rpx 48rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.agreement-title {
+  font-size:46rpx;
+  color: #333333;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.agreement-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 协议内容滚动区 */
+.agreement-content {
+  flex: 1;
+  padding: 48rpx 48rpx;
+}
+
+/* 协议章节 */
+.agreement-section {
+  margin-bottom: 48rpx;
+}
+
+.agreement-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.section-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* 页脚按钮 */
+.agreement-footer {
+  padding: 0 48rpx 48rpx;
+}

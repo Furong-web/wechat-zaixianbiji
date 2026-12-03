@@ -1,0 +1,185 @@
+/* 自律小筑 - 随缘心情 */
+
+.mood-page {
+  background: #F8FAFC;
+  min-height: 100vh;
+  padding: 20rpx 28rpx 60rpx;
+}
+
+/* 名言卡片 */
+.quote-card {
+  text-align: center;
+  padding: 40rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.quote-mark {
+  display: block;
+  font-size: 64rpx;
+  color: #3B82F6;
+  line-height: 1;
+  margin-bottom: 16rpx;
+  font-family: Georgia, serif;
+}
+
+.quote-text {
+  display: block;
+  font-size: 30rpx;
+  color: #374151;
+  line-height: 1.8;
+  margin-bottom: 20rpx;
+}
+
+.quote-refresh {
+  display: inline-block;
+  padding: 8rpx 28rpx;
+  background: #F3F4F6;
+  border-radius: 24rpx;
+}
+
+.refresh-text {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* 今日心情 */
+.today-card {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin-bottom: 20rpx;
+}
+
+.today-result {
+  text-align: center;
+  padding: 24rpx 0;
+}
+
+.today-emoji {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: 12rpx;
+}
+
+.today-note {
+  display: block;
+  font-size: 28rpx;
+  color: #374151;
+  margin-bottom: 8rpx;
+}
+
+.today-label {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* emoji选择器 */
+.picker-hint {
+  display: block;
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-bottom: 20rpx;
+}
+
+.emoji-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.emoji-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 12rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+}
+
+.emoji-selected {
+  border-color: #3B82F6;
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.emoji-icon {
+  font-size: 52rpx;
+  margin-bottom: 6rpx;
+}
+
+.emoji-label {
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
+.mood-input-area {
+  margin-top: 20rpx;
+}
+
+.mood-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #374151;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.mood-save-btn {
+  width: 100%;
+  background: #3B82F6;
+  color: #FFFFFF;
+  border: none;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 22rpx 0;
+  border-radius: 12rpx;
+}
+
+.mood-save-btn::after {
+  border: none;
+}
+
+/* 历史心情 */
+.history-card {
+  margin-bottom: 24rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-emoji {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-date {
+  display: block;
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-bottom: 4rpx;
+}
+
+.history-note {
+  font-size: 26rpx;
+  color: #374151;
+}

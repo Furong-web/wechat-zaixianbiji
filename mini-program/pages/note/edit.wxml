@@ -1,0 +1,157 @@
+<!-- 自律小筑 - 编辑笔记 -->
+<view class="edit-page">
+  <!-- 标题 -->
+  <view class="form-card card">
+    <input
+      class="title-input"
+      type="text"
+      placeholder="请输入标题"
+      placeholder-class="ph"
+      value="{{title}}"
+      bindinput="onTitleInput"
+      maxlength="100"
+    />
+  </view>
+
+  <!-- 分类 + 置顶 -->
+  <view class="form-card card">
+    <view class="form-row">
+      <text class="row-label">分类</text>
+      <picker
+        mode="selector"
+        range="{{categories}}"
+        range-key="name"
+        value=""
+        bindchange="onCategoryChange"
+      >
+        <view class="picker-val">
+          <text>{{category || '点击选择分类'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="row-label">置顶</text>
+      <view class="pin-switch {{pinned ? 'pin-on' : ''}}" bindtap="togglePinned">
+        <view class="pin-knob {{pinned ? 'pin-knob-on' : ''}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 格式化工具 -->
+  <view class="toolbar card">
+    <scroll-view class="toolbar-scroll" scroll-x="true">
+      <button class="tool-btn" bindtap="insertBold">
+        <text class="tool-icon">B</text>
+      </button>
+      <button class="tool-btn" bindtap="insertItalic">
+        <text class="tool-icon">I</text>
+      </button>
+      <button class="tool-btn" bindtap="insertHeading">
+        <text class="tool-icon">H</text>
+      </button>
+      <button class="tool-btn" bindtap="insertList">
+        <text class="tool-icon">☰</text>
+      </button>
+      <button class="tool-btn" bindtap="insertTodo">
+        <text class="tool-icon">☑</text>
+      </button>
+      <button class="tool-btn" bindtap="insertLink">
+        <text class="tool-icon">🔗</text>
+      </button>
+      <button class="tool-btn" bindtap="insertCode">
+        <text class="tool-icon">```</text>
+      </button>
+      <button class="tool-btn" bindtap="insertQuote">
+        <text class="tool-icon">"</text>
+      </button>
+      <button class="tool-btn" bindtap="insertImage">
+        <text class="tool-icon">📷</text>
+      </button>
+      <button class="tool-btn" bindtap="insertNewline">
+        <text class="tool-icon">¶</text>
+      </button>
+    </scroll-view>
+  </view>
+  
+  <!-- Markdown预览切换 -->
+  <view class="preview-switch card">
+    <view class="switch-tabs">
+      <view class="switch-tab {{!showPreview ? 'active' : ''}}" bindtap="togglePreview">
+        <text>编辑</text>
+      </view>
+      <view class="switch-tab {{showPreview ? 'active' : ''}}" bindtap="togglePreview">
+        <text>预览</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容 -->
+  <view wx:if="{{!showPreview}}" class="form-card card">
+    <textarea
+      class="content-area"
+      placeholder="开始记录... 支持Markdown格式"
+      placeholder-class="ph"
+      value="{{content}}"
+      bindinput="onContentInput"
+      auto-height
+    />
+  </view>
+  
+  <!-- Markdown预览区 -->
+  <view wx:if="{{showPreview}}" class="form-card card preview-area">
+    <view class="preview-content">
+      <block wx:for="{{formattedSegments}}" wx:key="index">
+        <view wx:if="{{item.type === 'paragraph'}}" class="preview-paragraph">
+          <block wx:for="{{item.parts}}" wx:key="partIndex">
+            <text wx:if="{{!item.bold}}" class="preview-text">{{item.text}}</text>
+            <text wx:if="{{item.bold}}" class="preview-bold">{{item.text}}</text>
+          </block>
+        </view>
+        <view wx:if="{{item.type === 'heading'}}" class="preview-heading">
+          <text>{{item.text}}</text>
+        </view>
+        <view wx:if="{{item.type === 'list-item'}}" class="preview-list-item">
+          <text>- {{item.text}}</text>
+        </view>
+        <view wx:if="{{item.type === 'todo-item'}}" class="preview-todo-item">
+          <checkbox value="{{item.checked}}" disabled="{{true}}"></checkbox>
+          <text class="todo-text {{item.checked ? 'todo-checked' : ''}}">{{item.text}}</text>
+        </view>
+        <view wx:if="{{item.type === 'code-block'}}" class="preview-code-block">
+          <text class="code-lang">{{item.lang || 'code'}}</text>
+          <view class="code-content">
+            <text>{{item.content}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.type === 'link'}}" class="preview-link">
+          <text class="link-label">{{item.label}}</text>
+          <text class="link-url">({{item.url}})</text>
+        </view>
+        <view wx:if="{{item.type === 'quote'}}" class="preview-quote">
+          <text>{{item.text}}</text>
+        </view>
+        <view wx:if="{{item.type === 'image'}}" class="preview-image">
+          <image src="{{item.src}}" mode="widthFix" class="preview-img"></image>
+          <text class="image-alt">{{item.alt || '图片'}}</text>
+        </view>
+        <view wx:if="{{item.type === 'break'}}" class="preview-break"></view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 图片 -->
+  <view wx:if="{{images.length > 0}}" class="image-preview card">
+    <view wx:for="{{images}}" wx:key="index" class="img-wrap">
+      <image src="{{item}}" mode="aspectFill" class="img-item"></image>
+      <view class="img-remove" data-idx="{{index}}" bindtap="removeImage">×</view>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="action-row">
+    <button class="action-delete outline-btn" bindtap="handleDelete">删除</button>
+    <button class="action-save primary-btn" bindtap="handleSave">保存更新</button>
+  </view>
+</view>

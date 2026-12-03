@@ -1,0 +1,106 @@
+/* 帮助页面样式 */
+.help-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 页面标题区 */
+.help-header {
+  padding: 48rpx 48rpx 0;
+}
+
+.help-title {
+  font-size: 46rpx;
+  color: #333333;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.help-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+}
+
+/* 帮助内容滚动区 */
+.help-content {
+  flex: 1;
+  padding: 48rpx 48rpx;
+}
+
+/* 帮助章节 */
+.help-section {
+  margin-bottom: 48rpx;
+  padding: 32rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.section-item {
+  margin-bottom: 20rpx;
+}
+
+.item-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.item-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.5;
+  margin-bottom: 16rpx;
+}
+
+.solution-list {
+  margin-left: 8rpx;
+}
+
+.solution-item {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 8rpx;
+}
+
+/* 联系我们区域 */
+.contact-section {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-top: 48rpx;
+}
+
+.contact-info {
+  margin-top: 16rpx;
+}
+
+.contact-item {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+/* 页脚按钮 */
+.help-footer {
+  padding: 0 48rpx 48rpx;
+}

@@ -1,0 +1,18 @@
+# 依赖目录（下载后按需 npm install）
+node_modules/
+
+# 本地私密配置（只提交 .env.example）
+server/.env
+.env
+.env.local
+
+# 微信开发者工具自动生成的个人配置
+project.private.config.json
+mini-program/project.private.config.json
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

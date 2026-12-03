@@ -1,0 +1,77 @@
+<!--components/note-form/note-form.wxml-->
+<view class="note-form">
+  <!-- 标题 -->
+  <view class="form-group">
+    <view class="form-label">标题</view>
+    <input 
+      class="form-input {{errors.title ? 'error' : ''}}"
+      placeholder="请输入笔记标题"
+      value="{{title}}"
+      bindinput="onTitleInput"
+      maxlength="255"
+    />
+    <text class="error-text" wx:if="{{errors.title}}">{{errors.title}}</text>
+  </view>
+
+  <!-- 内容 -->
+  <view class="form-group">
+    <view class="form-label">内容</view>
+    <textarea 
+      class="form-textarea {{errors.content ? 'error' : ''}}"
+      placeholder="请输入笔记内容"
+      value="{{content}}"
+      bindinput="onContentInput"
+      auto-height
+      maxlength="-1"
+    />
+    <text class="error-text" wx:if="{{errors.content}}">{{errors.content}}</text>
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="form-group" wx:if="{{showCategory}}">
+    <view class="form-label">分类</view>
+    <picker 
+      mode="selector" 
+      range="{{categories}}" 
+      range-key="name"
+      value="{{categoryId}}"
+      bindchange="onCategoryChange"
+    >
+      <view class="picker-value">
+        {{categories[categoryId] ? categories[categoryId].name : '请选择分类'}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 标签 -->
+  <view class="form-group">
+    <view class="form-label">标签</view>
+    <input 
+      class="form-input"
+      placeholder="多个标签用逗号分隔"
+      value="{{tags}}"
+      bindinput="onTagsInput"
+      maxlength="500"
+    />
+  </view>
+
+  <!-- 选项 -->
+  <view class="form-options">
+    <view class="option-item" bindtap="onTogglePinned">
+      <icon class="option-icon" type="{{isPinned ? 'success' : 'circle'}}" size="20" />
+      <text class="option-text">置顶</text>
+    </view>
+    <view class="option-item" bindtap="onTogglePublic">
+      <icon class="option-icon" type="{{isPublic ? 'success' : 'circle'}}" size="20" />
+      <text class="option-text">公开</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="form-actions">
+    <button class="cancel-btn" bindtap="onCancel">取消</button>
+    <button class="submit-btn" bindtap="onSubmit">
+      {{isEdit ? '更新' : '创建'}}
+    </button>
+  </view>
+</view>

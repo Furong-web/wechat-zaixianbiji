@@ -1,0 +1,40 @@
+<!--components/note-card/note-card.wxml-->
+<view class="note-card {{note.is_pinned ? 'pinned' : ''}}" bindtap="onTap">
+  <!-- 置顶标记 -->
+  <view wx:if="{{note.is_pinned}}" class="pin-badge">
+    <image src="/images/pin.png" class="pin-icon" />
+  </view>
+
+  <!-- 标题 -->
+  <view class="note-title">{{note.title}}</view>
+
+  <!-- 内容预览（截取前100字符） -->
+  <view class="note-preview" wx:if="{{note.content}}">
+    {{note.content.slice(0, 100)}}{{note.content.length > 100 ? '...' : ''}}
+  </view>
+
+  <!-- 标签 -->
+  <view class="note-tags" wx:if="{{tagsArray.length > 0}}">
+    <text class="tag-item" wx:for="{{tagsArray}}" wx:key="index">{{item}}</text>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="note-footer">
+    <text class="note-time">{{formattedTime}}</text>
+    <text class="note-words" wx:if="{{note.word_count}}">{{note.word_count}}字</text>
+    <text class="note-views" wx:if="{{note.view_count}}">{{note.view_count}}次查看</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view wx:if="{{showActions}}" class="note-actions" catchtap>
+    <view class="action-btn pin-btn" catchtap="onPin">
+      {{note.is_pinned ? '取消置顶' : '置顶'}}
+    </view>
+    <view class="action-btn archive-btn" catchtap="onArchive">
+      {{note.is_archived ? '恢复' : '归档'}}
+    </view>
+    <view class="action-btn delete-btn" catchtap="onDelete">
+      删除
+    </view>
+  </view>
+</view>

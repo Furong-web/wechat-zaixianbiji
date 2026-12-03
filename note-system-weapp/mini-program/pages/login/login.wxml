@@ -1,0 +1,99 @@
+<!-- 自律小筑 - 登录页 -->
+<view class="login-page">
+  <!-- Logo标志区域 -->
+  <view class="logo-section">
+    <view class="logo-container">
+      <!-- 蓝色圆角矩形背景 -->
+      <view class="logo-bg">
+        <!-- 便签/笔记本图标（使用CSS绘制） -->
+        <view class="logo-icon"></view>
+        <!-- 笔图标 -->
+        <view class="logo-pen"></view>
+      </view>
+    </view>
+    <text class="logo-text">自律小筑</text>
+    <text class="logo-sub">打卡自律、收纳日程、随程计划</text>
+  </view>
+
+  <!-- 白色登录卡片 -->
+  <view class="login-card">
+    <!-- 手机号输入 -->
+    <van-field
+      model:value="{{ phone }}"
+      placeholder="手机号码"
+      type="number"
+      maxlength="11"
+      border="{{ true }}"
+      custom-style="border-radius: 24rpx; margin-bottom: 24rpx;"
+      input-align="left"
+    >
+      <van-icon slot="left-icon" name="phone-o" size="18px" color="#999999" />
+    </van-field>
+
+    <!-- 验证码输入 -->
+    <view class="code-row">
+      <van-field
+        model:value="{{ code }}"
+        placeholder="验证码"
+        type="number"
+        maxlength="6"
+        border="{{ true }}"
+        custom-style="border-radius: 24rpx; flex: 1;"
+        input-align="left"
+      >
+        <van-icon slot="left-icon" name="shield-o" size="18px" color="#999999" />
+      </van-field>
+      <view class="code-btn {{countdown > 0 ? 'code-btn-disabled' : ''}}" bindtap="sendCode">
+        <text>{{countdown > 0 ? countdown + 's 后重试' : '获取验证码'}}</text>
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <van-button
+      block
+      round
+      custom-style="height: 96rpx; font-size: 36rpx; font-weight: bold; color: #FFFFFF; background: linear-gradient(135deg, #00BFFF, #007AFF); border: none; border-radius: 24rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1); margin-top: 32rpx;"
+      bind:click="handleLogin"
+    >
+      登 录
+    </van-button>
+
+    <!-- 用户协议 -->
+    <view class="agreement-row">
+      <van-checkbox model:value="{{ agreed }}" bind:change="onAgreeChange" icon-size="14px" checked-color="#00BFFF" />
+      <view class="agreement-text">
+        <text>我已阅读并同意</text>
+        <navigator class="agreement-link" url="/pages/agreement/agreement">《用户协议》</navigator>
+        <text>及</text>
+        <navigator class="agreement-link" url="/pages/privacy/privacy">《隐私政策》</navigator>
+      </view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="divider-row">
+      <view class="divider-line"></view>
+      <text class="divider-text">其他登录方式</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 微信授权登录 -->
+    <van-button
+      block
+      round
+      custom-style="height: 96rpx; font-size: 36rpx; font-weight: bold; color: #FFFFFF; background: linear-gradient(135deg, #07C160, #09E66B); border: none; border-radius: 24rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);"
+      bind:click="handleWechatLogin"
+    >
+      <van-icon slot="icon" name="wechat" size="20px" color="#FFFFFF" custom-style="margin-right: 12rpx;" />
+      微信授权登录
+    </van-button>
+  </view>
+
+  <!-- 底部链接 -->
+  <view class="bottom-links">
+    <navigator class="bottom-link" url="/pages/privacy/privacy">隐私政策</navigator>
+    <text class="bottom-link-sep">/</text>
+    <navigator class="bottom-link" url="/pages/help/help">遇到问题</navigator>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

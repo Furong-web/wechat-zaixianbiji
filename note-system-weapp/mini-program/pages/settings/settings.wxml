@@ -1,0 +1,101 @@
+<!-- pages/settings/settings.wxml - 数据管理页面（简化版，仅保留导出/导入功能） -->
+<view class="settings-page">
+  <!-- 头部 -->
+  <view class="settings-header">
+    <view class="header-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="header-title">数据管理</text>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view class="settings-content" scroll-y>
+    
+    <!-- 数据导出/导入 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">数据导出/导入</text>
+        <text class="section-subtitle">备份或恢复您的笔记数据</text>
+      </view>
+      
+      <view class="settings-item">
+        <view class="item-content">
+          <text class="item-title">导出所有数据</text>
+          <text class="item-desc">将数据备份为JSON文件</text>
+        </view>
+        <button class="item-btn primary" bindtap="exportData">导出</button>
+      </view>
+      
+      <view class="settings-item">
+        <view class="item-content">
+          <text class="item-title">导入数据</text>
+          <text class="item-desc">从JSON文件恢复数据</text>
+        </view>
+        <button class="item-btn secondary" bindtap="showImportModal">导入</button>
+      </view>
+      
+      <view class="settings-hint">
+        <text class="hint-text">💡 提示：导出数据可以备份到手机或电脑，防止数据丢失。导入数据将覆盖当前所有数据，请谨慎操作。</text>
+      </view>
+    </view>
+
+  </scroll-view>
+
+  <!-- 导出数据模态框 -->
+  <view wx:if="{{showExportModal}}" class="modal-overlay" bindtap="closeModal">
+    <view class="modal-content export-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">导出数据</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="export-info">
+          <text class="info-title">导出完成</text>
+          <text class="info-desc">数据大小：{{exportData ? Math.round(exportData.size / 1024 * 100) / 100 : 0}} KB</text>
+        </view>
+        
+        <textarea
+          class="export-textarea"
+          value="{{exportData ? exportData.json : ''}}"
+          disabled="{{true}}"
+          placeholder="导出数据将显示在这里"
+          auto-height
+        />
+        
+        <view class="export-actions">
+          <button class="export-btn" bindtap="copyExportData">复制到剪贴板</button>
+          <button class="export-btn primary" bindtap="saveExportFile">保存为文件</button>
+          <button class="export-btn secondary" bindtap="closeModal">关闭</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导入数据模态框 -->
+  <view wx:if="{{showImportModal}}" class="modal-overlay" bindtap="hideImportModal">
+    <view class="modal-content import-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">导入数据</text>
+        <text class="modal-close" bindtap="hideImportModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <textarea
+          class="import-textarea"
+          value="{{importData}}"
+          bindinput="onImportDataInput"
+          placeholder="请粘贴JSON格式的数据..."
+          auto-height
+        />
+        
+        <view class="import-actions">
+          <button class="import-btn primary" bindtap="importData">导入</button>
+          <button class="import-btn secondary" bindtap="hideImportModal">取消</button>
+        </view>
+        
+        <text class="import-warning">⚠️ 导入将覆盖当前所有数据，请谨慎操作</text>
+      </view>
+    </view>
+  </view>
+</view>

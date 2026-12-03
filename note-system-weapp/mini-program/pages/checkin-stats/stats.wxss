@@ -1,0 +1,305 @@
+/* pages/checkin-stats/stats.wxss - 打卡统计详情页样式 */
+page {
+  background: #F8FAFC;
+  min-height: 100vh;
+}
+
+.stats-page {
+  padding: 0 24rpx 40rpx;
+}
+
+/* 标题栏 */
+.stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 0 28rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: #3B82F6;
+  margin-right: 8rpx;
+}
+
+.back-text {
+  font-size: 28rpx;
+  color: #3B82F6;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1A1D29;
+}
+
+.header-right {
+  width: 80rpx;
+}
+
+/* Tab切换 */
+.tab-row {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 0 16rpx;
+  gap: 32rpx;
+  margin-top: 24rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: Actor: 28rpx;
+  color: #6B7280;
+  border-bottom: 4rpx solid transparent;
+}
+
+.tab-item.tab-active {
+  color: #3B82F6;
+  border-bottom-color: #3B82F6;
+  font-weight: 600;
+}
+
+.tab-content {
+  margin-top: 32rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.stats-card {
+  margin-top: 0;
+  padding: 32rpx;
+}
+
+/* 统计数字 */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  font-size: 28rpx;
+  color: #6B7280;
+}
+
+.stat-value-large {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1D29;
+}
+
+/* 标题 */
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin: 32rpx 0 24rpx;
+}
+
+/* 迷你日历 */
+.mini-calendar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 16rpx;
+}
+
+.mini-day {
+  width: calc(100% / 7 - 8rpx);
+  aspect-ratio: 1;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.mini-checked {
+  background: #10B981;
+}
+
+.mini-unchecked {
+  background: #E5E7EB;
+}
+
+.mini-date {
+  font-size: 18rpx;
+  color: #FFFFFF;
+}
+
+.mini-status {
+  font-size: 24rpx;
+  color: #FFFFFF;
+  margin-top: 4rpx;
+}
+
+/* 连续记录 */
+.streak-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+  margin-bottom: 24rpx;
+}
+
+.streak-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1D29;
+}
+
+.streak-value {
+  font-size: 28rpx;
+  color: #3B82F6;
+  font-weight: 600;
+}
+
+.streak-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.streak-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-radius: 8rpx;
+}
+
+.streak-checked {
+  background: #ECFDF5;
+  border: 1rpx solid #10B981;
+}
+
+.streak-broken {
+  background: #FEF3F2;
+  border: 1rpx solid #EF4444;
+}
+
+.streak-date {
+  font-size: 24rpx;
+  color: #1A1D29;
+}
+
+.streak-status {
+  font-size: 24rpx;
+}
+
+.streak-checked .streak-status {
+  color: #10B981;
+}
+
+.streak-broken .streak-status {
+  color: #EF4444;
+}
+
+.streak-tip {
+  margin-top: 32rpx;
+  padding: 16rpx;
+  background: #FEFCE8;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #92400E;
+}
+
+/* 分布图表 */
+.distribution-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 120rpx;
+  margin: 24rpx 0;
+  padding: 0 24rpx;
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 56rpx;
+  border-radius: 8rpx 8rpx 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-checked {
+  background: #3B82F6;
+}
+
+.bar-unchecked {
+  background: #E5E7EB;
+}
+
+.bar-day {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-bottom: 8rpx;
+}
+
+.bar-status {
+  font-size: 24rpx;
+  color: #FFFFFF;
+  margin-bottom: 4rpx;
+}
+
+/* 详细列表 */
+.distribution-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: 32rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #F9FAFB;
+  border-radius: 8rpx;
+}
+
+.detail-date {
+  font-size: 24rpx;
+  color: #1A1D29;
+}
+
+.detail-status {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx;
+}
+
+.detail-checked {
+  background: #ECFDF5;
+  color: #10B981;
+}
+
+.detail-unchecked {
+  background: #FEF3F2;
+  color: #EF4444;
+}

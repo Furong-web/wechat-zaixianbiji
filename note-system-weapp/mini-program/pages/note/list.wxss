@@ -1,0 +1,1029 @@
+/* 待办事项列表样式（美化版） */
+
+.list-page {
+  background: #F0F2F5;
+  min-height: 100vh;
+  padding-bottom: 80rpx;
+}
+
+/* Tab行 */
+.tab-row {
+  display: flex;
+  background: #F0F2F5;
+  padding: 8rpx 28rpx 4rpx;
+  gap: 8rpx;
+}
+
+.tab-item {
+  padding: 16rpx 28rpx;
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 16rpx 16rpx 0 0;
+  flex: 1;
+  text-align: center;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.tab-item text {
+  font-size: 28rpx;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.tab-active {
+  background: #FFFFFF;
+  position: relative;
+}
+
+.tab-active text {
+  color: #3B82F6;
+  font-weight: 600;
+}
+
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  right: 30%;
+  height: 4rpx;
+  background: #3B82F6;
+  border-radius: 4rpx 4rpx 0 0;
+}
+
+/* 分类行 - 融入卡片式设计 */
+.category-row {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 0 28rpx 20rpx;
+  margin-bottom: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.cat-scroll {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.cat-item {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  margin-right: 12rpx;
+  background: #F3F4F6;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.cat-active {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+.cat-action-buttons {
+  display: flex;
+  gap: 12rpx;
+}
+
+.cat-stat {
+  width: 56rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+  border-radius: 24rpx;
+}
+
+.cat-stat-icon {
+  font-size: 24rpx;
+}
+
+.cat-manage {
+  width: 56rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+  border-radius: 24rpx;
+}
+
+.cat-manage-icon {
+  font-size: 32rpx;
+  color: #3B82F6;
+  font-weight: 600;
+}
+
+/* 分类网格样式 */
+.categories-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  padding: 16rpx 28rpx 12rpx;
+  background: #FFFFFF;
+  margin-bottom: 12rpx;
+}
+
+.category-item {
+  width: calc(50% - 8rpx);
+  aspect-ratio: 1.5;
+  border-radius: 16rpx;
+  border-width: 1rpx;
+  border-style: solid;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.category-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.category-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1D29;
+}
+
+.category-count {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1A1D29;
+  line-height: 1;
+}
+
+.category-preview {
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  right: 16rpx;
+  font-size: 22rpx;
+  color: #374151;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8rpx 12rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-desc {
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  right: 16rpx;
+  font-size: 20rpx;
+  color: #6B7280;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4rpx 8rpx;
+  border-radius: 8rpx;
+}
+
+.category-selected {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+  transform: translateY(-2rpx);
+  border-width: 2rpx !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* 搜索框 */
+.search-wrapper {
+  padding: 0;
+  background: #FFFFFF;
+  margin-bottom: 4rpx;
+}
+
+.search-wrapper .van-search {
+  padding: 12rpx 28rpx;
+}
+
+/* 笔记列表区 */
+.notes-list {
+  padding: 0 28rpx;
+}
+
+/* 空状态样式 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin: 28rpx;
+  min-height: 300rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #6B7280;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 笔记卡片样式 */
+.note-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 28rpx 16rpx;
+  margin: 0 28rpx 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.note-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.pinned-card {
+  border: 2rpx solid #3B82F6;
+  background: #F0F9FF;
+}
+
+.trash-card {
+  opacity: 0.7;
+  background: #FEF2F2;
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4rpx;
+}
+
+.note-title-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin-bottom: 8rpx;
+  display: block;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
+.note-cat {
+  background: #F3F4F6;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  color: #6B7280;
+}
+
+/* 笔记卡片底部操作栏 */
+.note-actions-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16rpx 0 4rpx;
+  margin-top: 12rpx;
+  border-top: 1rpx solid #F3F4F6;
+  gap: 4rpx;
+}
+
+.act-btn-bar {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 6rpx 0;
+  flex: 1;
+  min-width: 0;
+  border-radius: 8rpx;
+  transition: background 0.2s;
+}
+
+.act-btn-bar:active {
+  background: #F3F4F6;
+}
+
+.act-btn-bar .act-icon {
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.act-btn-bar .act-label {
+  font-size: 18rpx;
+  color: #6B7280;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.act-btn-danger .act-label {
+  color: #EF4444;
+}
+
+.act-btn-restore .act-label {
+  color: #10B981;
+}
+
+.act-btn-export .act-label {
+  color: #3B82F6;
+}
+
+/* 笔记预览 */
+.note-preview {
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.5;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.pin-badge {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  background: #3B82F6;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  z-index: 1;
+}
+
+/* 列表浮动按钮 */
+.list-fab {
+  position: fixed;
+  bottom: 48rpx;
+  right: 32rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #3B82F6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(59, 130, 246, 0.5);
+  z-index: 100;
+}
+
+.list-fab-icon {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  font-weight: 300;
+}
+
+/* 分类管理弹窗样式 */
+.cat-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-popup {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  width: 600rpx;
+  padding: 40rpx;
+}
+
+.cat-popup-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.cat-popup-list {
+  margin-bottom: 24rpx;
+}
+
+.cat-popup-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.cat-popup-item:last-child {
+  border-bottom: none;
+}
+
+.cat-popup-name {
+  font-size: 28rpx;
+  color: #1A1D29;
+}
+
+.cat-popup-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.cat-popup-edit {
+  font-size: 24rpx;
+  color: #3B82F6;
+  background: none;
+  border: none;
+  padding: 8rpx 16rpx;
+}
+
+.cat-popup-del {
+  font-size: 24rpx;
+  color: #EF4444;
+  background: none;
+  border: none;
+  padding: 8rpx 16rpx;
+}
+
+.cat-popup-add {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.cat-popup-btn {
+  background: #3B82F6;
+  color: #FFFFFF;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  padding: 0 24rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+}
+
+.cat-popup-close {
+  background: #F3F4F6;
+  color: #6B7280;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  padding: 0 24rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  margin-top: 12rpx;
+}
+
+/* 分类统计柱形图样式 */
+.chart-container {
+  margin: 32rpx 0;
+}
+
+.chart-bars {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 240rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.chart-bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  flex: 1;
+}
+
+.chart-bar {
+  width: 40rpx;
+  border-radius: 4rpx 4rpx 0 0;
+  position: relative;
+  transition: height 0.3s ease;
+}
+
+.bar-value {
+  position: absolute;
+  top: -28rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20rpx;
+  color: #1A1D29;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar-label {
+  font-size: 22rpx;
+  color: #6B7280;
+  text-align: center;
+  max-width: 80rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: 24rpx;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.chart-summary text {
+  font-size: 24rpx;
+  color: #1A1D29;
+}
+
+/* 批量操作功能样式 */
+.batch-mode-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #3B82F6;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.batch-title {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.batch-count {
+  font-size: 24rpx;
+  color: #FFFFFF;
+  opacity: 0.9;
+}
+
+.batch-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.batch-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+  border: none;
+}
+
+.batch-btn.danger {
+  background: rgba(239, 68, 68, 0.8);
+}
+
+.batch-btn.close {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 批量选择样式 */
+.batch-select-checkbox {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #3B82F6;
+  border-radius: 6rpx;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.batch-select-checkbox.selected {
+  background: #3B82F6;
+}
+
+.batch-select-checkbox-icon {
+  font-size: 20rpx;
+  color: #FFFFFF;
+}
+
+/* 批量操作工具栏 */
+.batch-toolbar {
+  background: #3B82F6;
+  padding: 16rpx 28rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 800;
+}
+
+/* 高级功能工具栏 */
+.advanced-toolbar {
+  background: #FFFFFF;
+  padding: 12rpx 28rpx 16rpx;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  gap: 12rpx;
+}
+
+.tool-btn {
+  background: #F3F4F6;
+  color: #6B7280;
+  border-radius: 16rpx;
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.tool-btn-active {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+.tool-icon {
+  font-size: 24rpx;
+}
+
+.tool-text {
+  font-size: 24rpx;
+}
+
+/* 导出菜单样式 */
+.export-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.export-popup {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  width: 600rpx;
+  padding: 40rpx;
+}
+
+.export-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.export-format-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 32rpx;
+}
+
+.export-format-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  border: 1rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.export-format-item.selected {
+  border-color: #3B82F6;
+  background: #F0F9FF;
+}
+
+.export-format-icon {
+  margin-right: 12rpx;
+  font-size: 32rpx;
+}
+
+.export-format-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1A1D29;
+}
+
+.export-format-desc {
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
+.export-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.export-confirm-btn {
+  flex: 1;
+  background: #3B82F6;
+  color: #FFFFFF;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+}
+
+.export-cancel-btn {
+  flex: 1;
+  background: #F3F4F6;
+  color: #6B7280;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+}
+
+/* 批量操作按钮样式 */
+.batch-fab {
+  position: fixed;
+  bottom: 60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20rpx;
+}
+
+.batch-action-btn {
+  background: #3B82F6;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.batch-action-icon {
+  font-size: 24rpx;
+}
+
+/* 列表页面额外间距 */
+.list-content {
+  padding-top: 100rpx;
+}
+
+/* 导出模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  width: 680rpx;
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 32rpx 32rpx 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #6B7280;
+  padding: 8rpx;
+}
+
+.modal-body {
+  padding: 32rpx;
+}
+
+/* 浮动操作按钮 */
+.floating-actions {
+  position: fixed;
+  bottom: 60rpx;
+  right: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  z-index: 100;
+}
+
+.fab-batch, .fab-export, .fab-create {
+  width: 96rpx;
+  height: 96rpx;
+  background: #3B82F6;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(59, 130, 246, 0.5);
+  transition: transform 0.2s;
+}
+
+.fab-batch:active, .fab-export:active, .fab-create:active {
+  transform: scale(0.9);
+}
+
+.fab-icon {
+  font-size: 40rpx;
+  color: #FFFFFF;
+}
+
+/* 复选框选择样式 */
+.selection-checkbox {
+  position: absolute;
+  top: 16rpx;
+  right: 24rpx;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.selection-checkbox checkbox {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 11;
+}
+
+.checkbox-custom {
+  width: 24rpx;
+  height: 24rpx;
+  border: 2rpx solid #3B82F6;
+  border-radius: 6rpx;
+  background: #FFFFFF;
+  transition: all 0.2s ease;
+}
+
+.checkbox-checked {
+  background: #3B82F6;
+  border-color: #3B82F6;
+  position: relative;
+}
+
+.checkbox-checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #FFFFFF;
+  font-size: 18rpx;
+  font-weight: bold;
+}
+
+/* 批量操作提示样式 */
+.batch-hint {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 22rpx;
+  text-align: center;
+  padding: 12rpx 28rpx;
+  border-bottom: 1rpx solid #DBEAFE;
+}
+
+/* 批量操作改进样式 */
+.batch-toolbar {
+  background: #3B82F6;
+  padding: 16rpx 28rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.batch-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.batch-count {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.batch-select-all {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  padding: 6rpx 16rpx;
+  font-size: 24rpx;
+  border: none;
+}
+
+.batch-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.batch-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.batch-btn.danger {
+  background: rgba(239, 68, 68, 0.8);
+}
+
+.batch-btn.close {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.batch-btn-icon {
+  font-size: 20rpx;
+}
+
+/* 笔记选择状态改进 */
+.note-selected {
+  border: 2rpx solid #3B82F6 !important;
+  background: #F0F9FF !important;
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.2) !important;
+}

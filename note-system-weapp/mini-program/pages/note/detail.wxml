@@ -1,0 +1,250 @@
+<!-- 自律小筑 - 笔记详情 -->
+<view class="detail-page">
+  <!-- 笔记存在 -->
+  <view wx:if="{{note}}" class="detail-card card">
+    <!-- 标题和元信息 -->
+    <view class="detail-header">
+      <text class="detail-title">{{note.title || '无标题'}}</text>
+      <view class="detail-meta">
+        <text class="detail-cat">{{note.category || '未分类'}}</text>
+        <text class="detail-time">{{note.formattedCreatedAt}} 创建</text>
+        <text class="detail-time" wx:if="{{note.updatedAt !== note.createdAt}}">{{note.formattedUpdatedAt}} 更新</text>
+      </view>
+      <view wx:if="{{note.pinned}}" class="detail-pin-tag">置顶</view>
+    </view>
+    
+    <!-- 标签显示 -->
+    <view wx:if="{{note.tags && note.tags.length > 0}}" class="detail-tags">
+      <view wx:for="{{note.tags}}" wx:key="index" class="detail-tag">
+        <text>#{{item}}</text>
+      </view>
+    </view>
+    
+    <!-- 协作信息 -->
+    <view class="collab-info" wx:if="{{note.owner || note.sharedWith || note.isPublic}}">
+      <text class="collab-label">协作状态:</text>
+      <view wx:if="{{note.owner}}" class="collab-item">
+        <text class="collab-icon">👤</text>
+        <text class="collab-text">所有者: {{note.owner}}</text>
+      </view>
+      <view wx:if="{{note.isPublic}}" class="collab-item">
+        <text class="collab-icon">🌐</text>
+        <text class="collab-text">公开笔记</text>
+      </view>
+      <view wx:if="{{note.sharedWith && note.sharedWith.length > 0}}" class="collab-item">
+        <text class="collab-icon">👥</text>
+        <text class="collab-text">共享给 {{note.sharedWith.length}} 人</text>
+      </view>
+      <view wx:if="{{note.version}}" class="collab-item">
+        <text class="collab-icon">🔄</text>
+        <text class="collab-text">版本 v{{note.version}}</text>
+      </view>
+    </view>
+
+    <view class="detail-divider"></view>
+
+    <!-- 格式化内容渲染 -->
+    <view class="detail-content">
+      <block wx:for="{{formattedSegments}}" wx:key="index">
+        <!-- 段落间距 -->
+        <view wx:if="{{item.type === 'break'}}" class="content-break"></view>
+
+        <!-- 列表项 -->
+        <view wx:elif="{{item.type === 'list-item'}}" class="content-list-item">
+          <text class="list-bullet">•</text>
+          <text class="list-text">
+            <block wx:for="{{item.boldParts}}" wx:for-item="part" wx:key="index">
+              <text wx:if="{{part.bold}}" class="content-bold">{{part.text}}</text>
+              <text wx:else>{{part.text}}</text>
+            </block>
+          </text>
+        </view>
+
+        <!-- 普通段落 -->
+        <view wx:elif="{{item.type === 'paragraph'}}" class="content-paragraph">
+          <text>
+            <block wx:for="{{item.boldParts}}" wx:for-item="part" wx:key="index">
+              <text wx:if="{{part.bold}}" class="content-bold">{{part.text}}</text>
+              <text wx:else>{{part.text}}</text>
+            </block>
+          </text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 附加图片 -->
+    <view wx:if="{{(note.images && note.images.length) > 0}}" class="detail-images">
+      <image
+        wx:for="{{note.images}}"
+        wx:key="index"
+        src="{{item}}"
+        mode="widthFix"
+        class="detail-img"
+      ></image>
+    </view>
+
+    <!-- 扩展操作菜单 -->
+    <view class="detail-actions-extended">
+      <button class="action-btn primary-btn" bindtap="goToEdit">编辑</button>
+      <button class="action-btn outline-btn" bindtap="openTagsModal">标签</button>
+      <button class="action-btn outline-btn" bindtap="openShareModal">共享</button>
+      <button class="action-btn outline-btn" bindtap="openHistoryModal">历史</button>
+    </view>
+    
+    <!-- 主要操作 -->
+    <view class="detail-actions">
+      <button class="action-btn danger-btn" bindtap="handleDelete">删除</button>
+      <button class="action-btn primary-btn" open-type="share">分享</button>
+    </view>
+  </view>
+
+  <!-- 笔记不存在 -->
+  <view wx:else class="empty-state">
+    <text class="empty-icon">📝</text>
+    <text class="empty-title">笔记不存在或已删除</text>
+  </view>
+  
+  <!-- 标签管理模态框 -->
+  <view wx:if="{{showTagsModal}}" class="modal-overlay" bindtap="closeTagsModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">管理标签</text>
+        <text class="modal-close" bindtap="closeTagsModal">×</text>
+      </view>
+      <view class="modal-body">
+        <!-- 现有标签 -->
+        <view wx:if="{{note.tags && note.tags.length > 0}}" class="tags-list">
+          <text class="tags-title">当前标签:</text>
+          <view class="tags-container">
+            <view wx:for="{{note.tags}}" wx:key="index" class="tag-item">
+              <text>#{{item}}</text>
+              <text class="tag-remove" data-tag="{{item}}" bindtap="removeTag">×</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 添加新标签 -->
+        <view class="add-tag-section">
+          <input 
+            class="tag-input"
+            placeholder="输入新标签"
+            value="{{newTag}}"
+            bindinput="onTagInput"
+            bindconfirm="addTag"
+          />
+          <button class="tag-add-btn" bindtap="addTag">添加</button>
+        </view>
+        
+        <!-- 常用标签建议 -->
+        <view wx:if="{{suggestedTags.length > 0}}" class="suggested-tags">
+          <text class="suggested-title">常用标签:</text>
+          <view class="suggested-container">
+            <view wx:for="{{suggestedTags}}" wx:key="index" class="suggested-tag" data-tag="{{item}}" bindtap="useSuggestedTag">
+              <text>#{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 共享管理模态框 -->
+  <view wx:if="{{showShareModal}}" class="modal-overlay" bindtap="closeShareModal">
+    <view class="modal-content share-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">共享管理</text>
+        <text class="modal-close" bindtap="closeShareModal">×</text>
+      </view>
+      <view class="modal-body">
+        <!-- 公开设置 -->
+        <view class="share-option">
+          <view class="option-label">
+            <text class="option-icon">🌐</text>
+            <text>设为公开笔记</text>
+          </view>
+          <switch checked="{{note.isPublic || false}}" bindchange="togglePublic" color="#3B82F6" />
+        </view>
+        
+        <view class="share-desc" wx:if="{{note.isPublic}}">
+          <text class="desc-text">公开后任何人都可以查看此笔记</text>
+        </view>
+        
+        <!-- 添加共享用户 -->
+        <view class="add-share-section">
+          <input 
+            class="share-input"
+            placeholder="输入用户手机号"
+            value="{{sharePhone}}"
+            bindinput="onSharePhoneInput"
+            type="number"
+          />
+          <view class="permission-select">
+            <radio-group bindchange="onPermissionChange">
+              <label class="permission-option">
+                <radio value="read" checked="{{sharePermission === 'read'}}" /> 只读
+              </label>
+              <label class="permission-option">
+                <radio value="edit" checked="{{sharePermission === 'edit'}}" /> 可编辑
+              </label>
+            </radio-group>
+          </view>
+          <button class="share-add-btn" bindtap="addShare">添加共享</button>
+        </view>
+        
+        <!-- 共享用户列表 -->
+        <view wx:if="{{note.sharedWith && note.sharedWith.length > 0}}" class="shared-users">
+          <text class="shared-title">已共享给:</text>
+          <view class="users-list">
+            <view wx:for="{{note.sharedWith}}" wx:key="index" class="user-item">
+              <view class="user-info">
+                <text class="user-phone">{{item.phone}}</text>
+                <text class="user-permission">{{item.permission === 'edit' ? '可编辑' : '只读'}}</text>
+              </view>
+              <text class="user-remove" data-phone="{{item.phone}}" bindtap="removeShare">移除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 版本历史模态框 -->
+  <view wx:if="{{showHistoryModal}}" class="modal-overlay" bindtap="closeHistoryModal">
+    <view class="modal-content history-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">版本历史</text>
+        <text class="modal-close" bindtap="closeHistoryModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="current-version">
+          <text class="version-label">当前版本</text>
+          <text class="version-info">v{{note.version}} - {{note.formattedUpdatedAt}}</text>
+        </view>
+        
+        <view wx:if="{{note.history && note.history.length > 0}}" class="history-list">
+          <text class="history-title">历史版本:</text>
+          <scroll-view class="history-scroll" scroll-y="true">
+            <view wx:for="{{note.history}}" wx:key="index" class="history-item" data-index="{{index}}" bindtap="viewHistoryVersion">
+              <view class="history-header">
+                <text class="history-version">v{{item.version}}</text>
+                <text class="history-time">{{item.formattedUpdatedAt}}</text>
+              </view>
+              <view class="history-content">
+                <text class="history-title-preview">{{item.title || '无标题'}}</text>
+                <text class="history-content-preview">{{item.content ? item.content.substring(0, 50) + '...' : '无内容'}}</text>
+              </view>
+              <view class="history-footer">
+                <text class="history-editor">由 {{item.editor || '未知用户'}} 编辑</text>
+              </view>
+            </view>
+          </scroll-view>
+        </view>
+        
+        <view wx:else class="no-history">
+          <text class="no-history-icon">🕰️</text>
+          <text class="no-history-text">暂无历史版本</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

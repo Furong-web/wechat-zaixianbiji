@@ -1,0 +1,117 @@
+<!-- 帮助页面 -->
+<view class="help-page">
+  <!-- 页面标题 -->
+  <view class="help-header">
+    <text class="help-title">遇到问题</text>
+    <text class="help-subtitle">常见问题与解决方案</text>
+  </view>
+
+  <!-- 帮助内容 -->
+  <scroll-view class="help-content" scroll-y>
+    <view class="help-section">
+      <text class="section-title">一、无法登录</text>
+      <view class="section-item">
+        <text class="item-title">问题描述：</text>
+        <text class="item-text">输入手机号和验证码后提示"登录失败"</text>
+      </view>
+      <view class="section-item">
+        <text class="item-title">解决方案：</text>
+        <view class="solution-list">
+          <text class="solution-item">1. 检查手机号是否正确（11位数字）</text>
+          <text class="solution-item">2. 确认验证码是否过期（有效期为5分钟）</text>
+          <text class="solution-item">3. 确保网络连接正常</text>
+          <text class="solution-item">4. 如多次失败，请稍后再试</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="help-section">
+      <text class="section-title">二、验证码使用说明</text>
+      <view class="section-item">
+        <text class="item-title">验证码说明：</text>
+        <text class="item-text">本系统使用固定验证码：123456</text>
+      </view>
+      <view class="section-item">
+        <text class="item-title">使用方法：</text>
+        <view class="solution-list">
+          <text class="solution-item">1. 输入手机号码后点击"获取验证码"</text>
+          <text class="solution-item">2. 系统会自动填充验证码：123456</text>
+          <text class="solution-item">3. 点击登录按钮完成登录</text>
+          <text class="solution-item">4. 无需等待短信，验证码即时可用</text>
+          <text class="solution-item">5. 验证码不会过期，可重复使用</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="help-section">
+      <text class="section-title">三、数据同步问题</text>
+      <view class="section-item">
+        <text class="item-title">问题描述：</text>
+        <text class="item-text">在不同设备上登录，数据不同步</text>
+      </view>
+      <view class="section-item">
+        <text class="item-title">解决方案：</text>
+        <view class="solution-list">
+          <text class="solution-item">1. 确保使用同一手机号登录</text>
+          <text class="solution-item">2. 检查网络连接是否稳定</text>
+          <text class="solution-item">3. 下拉刷新页面重新加载数据</text>
+          <text class="solution-item">4. 如问题持续存在，请联系客服</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="help-section">
+      <text class="section-title">四、闪退或卡顿</text>
+      <view class="section-item">
+        <text class="item-title">问题描述：</text>
+        <text class="item-text">小程序闪退或操作卡顿</text>
+      </view>
+      <view class="section-item">
+        <text class="item-title">解决方案：</text>
+        <view class="solution-list">
+          <text class="solution-item">1. 关闭小程序后重新打开</text>
+          <text class="solution-item">2. 清理微信缓存（设置-通用-存储空间）</text>
+          <text class="solution-item">3. 更新微信到最新版本</text>
+          <text class="solution-item">4. 确保手机有足够存储空间</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="help-section">
+      <text class="section-title">五、其他问题</text>
+      <view class="section-item">
+        <text class="item-title">问题描述：</text>
+        <text class="item-text">以上未涵盖的其他问题</text>
+      </view>
+      <view class="section-item">
+        <text class="item-title">解决方案：</text>
+        <view class="solution-list">
+          <text class="solution-item">1. 在此页面查看常见问题</text>
+          <text class="solution-item">2. 如问题仍无法解决，请联系客服</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 客服联系方式 -->
+    <view class="contact-section">
+      <text class="section-title">联系我们</text>
+      <view class="contact-info">
+        <text class="contact-item">客服邮箱：support@zilvxiaozhu.com</text>
+        <text class="contact-item">服务时间：周一至周五 9:00-18:00</text>
+        <text class="contact-item">反馈渠道：意见反馈功能即将上线</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 返回按钮 -->
+  <view class="help-footer">
+    <van-button
+      block
+      round
+      custom-style="height: 88rpx; font-size: 32rpx; font-weight: bold; color: #FFFFFF; background: linear-gradient(135deg, #00BFFF, #007AFF); border: none; border-radius: 24rpx;"
+      bind:click="goBack"
+    >
+      返回登录
+    </van-button>
+  </view>
+</view>

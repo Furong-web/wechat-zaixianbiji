@@ -1,0 +1,53 @@
+<!-- 用户协议页面 -->
+<view class="agreement-page">
+  <!-- 协议标题 -->
+  <view class="agreement-header">
+    <text class="agreement-title">用户协议</text>
+    <text class="agreement-subtitle">最后更新：{{updateDate}}</text>
+  </view>
+
+  <!-- 协议内容 -->
+  <scroll-view class="agreement-content" scroll-y>
+    <view class="agreement-section">
+      <text class="section-title">一、总则</text>
+      <text class="section-text">1. 欢迎使用自律小筑小程序。在您使用本小程序前，请仔细阅读本协议。\n2. 本协议是您与自律小筑之间关于使用本小程序所订立的协议。\n3. 您理解并同意，本协议构成您与自律小筑之间具有法律约束力的法律文件。</text>
+    </view>
+
+    <view class="agreement-section">
+      <text class="section-title">二、账号注册与使用</text>
+      <text class="section-text">1. 您在使用本小程序前需要注册一个账号。\n2. 您有责任保持账号信息和密码的安全。\n3. 您同意，您在本小程序的所有操作将视为您的个人行为。</text>
+    </view>
+
+    <view class="agreement-section">
+      <text class="section-title">三、用户行为规范</text>
+      <text class="section-text">1. 您不得利用本小程序从事任何违法违规活动。\n2. 您不得发布任何违法、侵权或违背公序良俗的内容。\n3. 您应尊重其他用户的合法权益。</text>
+    </view>
+
+    <view class="agreement-section">
+      <text class="section-title">四、免责声明</text>
+      <text class="section-text">1. 本小程序提供的服务按现状提供，不提供任何明示或暗示的保证。\n2. 对于因使用本小程序导致的任何直接或间接损失，我们不承担责任。</text>
+    </view>
+
+    <view class="agreement-section">
+      <text class="section-title">五、协议修改</text>
+      <text class="section-text">1. 我们保留随时修改本协议的权利。\n2. 如您继续使用本小程序，即视为您接受修改后的协议。</text>
+    </view>
+
+    <view class="agreement-section">
+      <text class="section-title">六、联系我们</text>
+      <text class="section-text">如您对本协议有任何疑问，请联系我们：\n邮箱：support@zilvxiaozhu.com</text>
+    </view>
+  </scroll-view>
+
+  <!-- 返回按钮 -->
+  <view class="agreement-footer">
+    <van-button
+      block
+      round
+      custom-style="height: 88rpx; font-size: 32rpx; font-weight: bold; color: #FFFFFF; background: linear-gradient(135deg, #00BFFF, #007AFF); border: none; border-radius: 24rpx;"
+      bind:click="goBack"
+    >
+      返回登录
+    </van-button>
+  </view>
+</view>

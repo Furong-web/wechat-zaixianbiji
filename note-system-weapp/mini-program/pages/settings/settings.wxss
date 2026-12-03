@@ -1,0 +1,279 @@
+/* pages/settings/settings.wxss - 数据管理页面样式（简化版） */
+
+.settings-page {
+  background: #F8FAFC;
+  min-height: 100vh;
+}
+
+/* 头部样式 */
+.settings-header {
+  background: #3B82F6;
+  padding: 32rpx 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.header-back {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #FFFFFF;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 内容区域 */
+.settings-content {
+  height: calc(100vh - 124rpx);
+}
+
+/* 设置区块 */
+.settings-section {
+  background: #FFFFFF;
+  margin: 24rpx 28rpx;
+  padding: 32rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-header {
+  margin-bottom: 32rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #6B7280;
+  display: block;
+}
+
+/* 设置项 */
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+}
+
+.item-content {
+  flex: 1;
+}
+
+.item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.item-desc {
+  font-size: 22rpx;
+  color: #6B7280;
+  display: block;
+}
+
+.item-btn {
+  background: #3B82F6;
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border: none;
+  min-width: 120rpx;
+}
+
+.item-btn.secondary {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.item-btn.primary {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+/* 提示区域 */
+.settings-hint {
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  margin-top: 24rpx;
+  padding: 16rpx;
+}
+
+.hint-text {
+  font-size: 22rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* 模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  width: 680rpx;
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+.export-modal {
+  width: 700rpx;
+}
+
+.import-modal {
+  width: 650rpx;
+}
+
+/* 模态框头部 */
+.modal-header {
+  padding: 32rpx 32rpx 16rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #F3F4F6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  flex: 1;
+  text-align: center;
+}
+
+/* 模态框关闭按钮 */
+.modal-close {
+  font-size: 48rpx;
+  color: #6B7280;
+  cursor: pointer;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* 模态框内容 */
+.modal-body {
+  padding: 32rpx;
+}
+
+/* 导出信息 */
+.export-info {
+  margin-bottom: 32rpx;
+}
+
+.info-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.info-desc {
+  font-size: 24rpx;
+  color: #6B7280;
+  display: block;
+}
+
+/* 文本域样式 */
+.export-textarea,
+.import-textarea {
+  width: 100%;
+  min-height: 240rpx;
+  border: 1rpx solid #D1D5DB;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 26rpx;
+  margin-bottom: 32rpx;
+  background: #F8FAFC;
+}
+
+/* 导出/导入操作按钮 */
+.export-actions,
+.import-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.export-btn,
+.import-btn {
+  flex: 1;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border: none;
+}
+
+.export-btn.primary,
+.import-btn.primary {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+.export-btn.secondary,
+.import-btn.secondary {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+/* 导入警告 */
+.import-warning {
+  font-size: 24rpx;
+  color: #EF4444;
+  text-align: center;
+  display: block;
+  margin-top: 32rpx;
+  padding: 16rpx;
+  background: #FEF2F2;
+  border-radius: 12rpx;
+}
+
+/* 停止事件传播（阻止模态框点击关闭） */
+.stopPropagation {
+  /* 空样式，用于标识 */
+}

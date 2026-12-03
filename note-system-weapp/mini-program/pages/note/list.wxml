@@ -1,0 +1,273 @@
+<!-- 自律小筑 - 笔记列表页 -->
+<view class="list-page">
+  <!-- Tab切换：活跃 / 归档 / 回收站 -->
+  <view class="tab-row">
+    <view class="tab-item {{activeTab === 'active' ? 'tab-active' : ''}}" data-tab="active" bindtap="switchTab">
+      <text>活跃</text>
+    </view>
+    <view class="tab-item {{activeTab === 'archived' ? 'tab-active' : ''}}" data-tab="archived" bindtap="switchTab">
+      <text>已归档</text>
+    </view>
+    <view class="tab-item {{activeTab === 'trash' ? 'tab-active' : ''}}" data-tab="trash" bindtap="switchTab">
+      <text>回收站</text>
+    </view>
+  </view>
+
+  <!-- 分类筛选 + 管理 -->
+  <view class="category-row">
+    <scroll-view scroll-x class="cat-scroll">
+      <view class="cat-item {{selectedCategory === '' ? 'cat-active' : ''}}" data-cat="" catchtap="selectCategory">
+        <text>全部</text>
+      </view>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="cat-item {{selectedCategory === item.name ? 'cat-active' : ''}}"
+        data-cat="{{item.name}}"
+        catchtap="selectCategory"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <view class="cat-action-buttons">
+      <view class="cat-stat" bindtap="showCategoryStats">
+        <text class="cat-stat-icon">📊</text>
+      </view>
+      <view class="cat-manage" bindtap="showCategoryManager">
+        <text class="cat-manage-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类网格 -->
+  <view class="categories-grid">
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="id"
+      class="category-item {{selectedCategory === item.name ? 'category-selected' : ''}}"
+      data-cat="{{item.name}}"
+      catchtap="selectCategory"
+      catchlongpress="viewCategoryDetail"
+      style="background-color: {{item.color || '#F3F4F6'}}15; border-color: {{item.color || '#D1D5DB'}};"
+    >
+      <view class="category-header">
+        <text class="category-title" style="color: {{item.color || '#374151'}}">{{item.name}}</text>
+        <text class="category-count">{{item.count || 0}}</text>
+      </view>
+      <text class="category-preview" wx:if="{{item.latestPreview}}">{{item.latestPreview}}</text>
+      <text class="category-desc" wx:if="{{!item.latestPreview}}">点击筛选 · 长按管理</text>
+    </view>
+  </view>
+
+  <!-- 批量操作栏 -->
+  <view wx:if="{{showBatchMenu}}" class="batch-toolbar">
+    <view class="batch-info">
+      <button class="batch-select-all" bindtap="toggleSelectAll">
+        <text>{{selectedNotes.length === filteredNotes.length && filteredNotes.length > 0 ? '取消全选' : '全选'}}</text>
+      </button>
+      <text class="batch-count">已选 {{selectedNotes.length}}/{{filteredNotes.length}}</text>
+    </view>
+    <view class="batch-actions">
+      <button class="batch-btn" bindtap="batchAddTag">
+        <text class="batch-btn-icon">🏷️</text>
+        <text>标签</text>
+      </button>
+      <button class="batch-btn" bindtap="batchArchive">
+        <text class="batch-btn-icon">📁</text>
+        <text>归档</text>
+      </button>
+      <button class="batch-btn danger" bindtap="batchDelete">
+        <text class="batch-btn-icon">🗑️</text>
+        <text>删除</text>
+      </button>
+      <button class="batch-btn close" bindtap="clearSelection">
+        <text class="batch-btn-icon">✕</text>
+        <text>完成</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 批量操作提示 -->
+  <view wx:if="{{showBatchMenu && filteredNotes.length > 0}}" class="batch-hint">
+    <text>点击笔记或复选框进行选择，使用工具栏进行操作</text>
+  </view>
+
+  <!-- 高级功能工具栏 -->
+  <view class="advanced-toolbar">
+    <view class="toolbar-left">
+      <!-- 批量操作和导出按钮已移除，保留此容器以保持布局一致 -->
+    </view>
+    <view class="toolbar-right">
+      <button class="tool-btn" bindtap="showPinnedNotes">
+        <text class="tool-icon">📌</text>
+        <text class="tool-text">置顶笔记</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-wrapper">
+    <van-search
+      value="{{searchValue}}"
+      placeholder="搜索笔记标题或内容"
+      use-action-slot="{{true}}"
+      bind:search="onSearch"
+      bind:change="onSearch"
+      bind:cancel="onSearchCancel"
+      custom-class="note-search"
+    />
+  </view>
+
+  <!-- 笔记列表容器 -->
+  <view class="notes-container">
+    <!-- 空状态 -->
+    <view wx:if="{{filteredNotes.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-title">暂无笔记</text>
+      <text class="empty-desc">点击右下角 + 创建第一条笔记</text>
+    </view>
+
+    <!-- 笔记卡片列表 -->
+    <view wx:for="{{filteredNotes}}"
+      wx:key="id"
+      class="note-card card {{item.pinned ? 'pinned-card' : ''}} {{activeTab === 'trash' ? 'trash-card' : ''}} {{selectedNotes.includes(item.id) ? 'note-selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="{{showBatchMenu ? 'toggleNoteSelection' : 'goToDetail'}}"
+    >
+    <!-- 选择标记 -->
+    <view wx:if="{{showBatchMenu}}" class="selection-checkbox" data-id="{{item.id}}" bindtap="onCheckboxTap" catchtap="stopPropagation">
+      <checkbox value="{{selectedNotes.includes(item.id)}}" checked="{{selectedNotes.includes(item.id)}}" bindtap="stopPropagation" />
+      <view class="checkbox-custom {{selectedNotes.includes(item.id) ? 'checkbox-checked' : ''}}"></view>
+    </view>
+      
+      <!-- 置顶标记 -->
+      <view wx:if="{{item.pinned && activeTab !== 'trash' && !showBatchMenu}}" class="pin-badge">
+        <text>置顶</text>
+      </view>
+
+      <view class="note-header">
+        <view class="note-title-section">
+          <text class="note-title">{{item.title || '无标题'}}</text>
+          <view class="note-meta">
+            <text class="note-cat">{{item.category || '未分类'}}</text>
+            <text class="note-time">{{formatTime(item.updatedAt)}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="note-preview" wx:if="{{item.content}}">
+        <text>{{(item.content.length > 80) ? (item.content.substring(0, 80) + '...') : item.content}}</text>
+      </view>
+
+      <!-- 操作按钮 - 正常模式（放在底部） -->
+      <view wx:if="{{activeTab !== 'trash'}}" class="note-actions-bar">
+        <button class="act-btn-bar" data-id="{{item.id}}" catchtap="togglePin">
+          <text class="act-icon">{{item.pinned ? '📌' : '📍'}}</text>
+          <text class="act-label">{{item.pinned ? '取消置顶' : '置顶'}}</text>
+        </button>
+        <button class="act-btn-bar" data-id="{{item.id}}" catchtap="toggleArchive">
+          <text class="act-icon">{{item.status === 'archived' ? '📂' : '📁'}}</text>
+          <text class="act-label">{{item.status === 'archived' ? '取消归档' : '归档'}}</text>
+        </button>
+        <button class="act-btn-bar act-btn-export" data-id="{{item.id}}" catchtap="exportSingleNote">
+          <text class="act-icon">📤</text>
+          <text class="act-label">导出</text>
+        </button>
+        <button class="act-btn-bar" data-id="{{item.id}}" catchtap="goToEdit">
+          <text class="act-icon">✏️</text>
+          <text class="act-label">编辑</text>
+        </button>
+        <button class="act-btn-bar act-btn-danger" data-id="{{item.id}}" catchtap="handleDelete">
+          <text class="act-icon">🗑️</text>
+          <text class="act-label">删除</text>
+        </button>
+      </view>
+
+      <!-- 操作按钮 - 回收站模式 -->
+      <view wx:if="{{activeTab === 'trash'}}" class="note-actions-bar">
+          <button class="act-btn-bar act-btn-restore" data-id="{{item.id}}" catchtap="restoreNote">
+            <text class="act-icon">♻️</text>
+            <text class="act-label">恢复</text>
+          </button>
+          <button class="act-btn-bar act-btn-danger" data-id="{{item.id}}" catchtap="permanentDelete">
+            <text class="act-icon">🗑️</text>
+            <text class="act-label">永久删除</text>
+          </button>
+        </view>
+    </view>
+  </view>
+
+  <!-- 分类管理弹窗 -->
+  <view wx:if="{{showCategoryPicker}}" class="cat-overlay" bindtap="hideCategoryPicker">
+    <view class="cat-popup" catchtap="">
+      <text class="cat-popup-title">分类管理</text>
+
+      <!-- 现有分类列表 -->
+      <view class="cat-popup-list">
+        <view wx:for="{{categories}}" wx:key="id" class="cat-popup-item">
+          <text class="cat-popup-name">{{item.name}}</text>
+          <view class="cat-popup-actions">
+            <button class="cat-popup-edit" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="editCategory">编辑</button>
+            <button class="cat-popup-del" data-id="{{item.id}}" bindtap="deleteCategory">删除</button>
+          </view>
+        </view>
+        <view wx:if="{{categories.length === 0}}" class="cat-popup-empty">
+          <text>暂无分类</text>
+        </view>
+      </view>
+
+      <!-- 新建分类 -->
+      <view class="cat-popup-add">
+        <van-field
+          value="{{ newCategoryName }}"
+          placeholder="输入新分类名"
+          border="{{ false }}"
+          custom-style="background: #F3F4F6; border-radius: 12rpx; padding: 0 20rpx; height: 72rpx; font-size: 26rpx; color: #1A1D29; flex: 1;"
+          maxlength="20"
+          bindinput="onCategoryNameInput"
+        />
+        <button class="cat-popup-btn" bindtap="addCategory">添加</button>
+      </view>
+
+      <button class="cat-popup-close" bindtap="hideCategoryPicker">关闭</button>
+    </view>
+  </view>
+
+  <!-- 分类统计柱形图弹窗 -->
+  <view wx:if="{{showCategoryStats}}" class="cat-overlay" bindtap="hideCategoryStats">
+    <view class="cat-popup" catchtap="">
+      <text class="cat-popup-title">分类统计柱形图</text>
+
+      <view class="chart-container">
+        <view class="chart-bars">
+          <view wx:for="{{categoryChartData}}" wx:key="name" class="chart-bar-wrapper">
+            <view
+              class="chart-bar"
+              style="height: {{item.height}}rpx; background-color: {{item.color}};"
+            >
+              <text class="bar-value">{{item.count}}</text>
+            </view>
+            <text class="bar-label">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="chart-summary">
+        <text>总计分类: {{categories.length}} 个</text>
+        <text>总计笔记: {{totalCategoryNotes || 0}} 篇</text>
+      </view>
+
+      <button class="cat-popup-close" bindtap="hideCategoryStats">关闭</button>
+    </view>
+  </view>
+
+  <!-- 浮动操作按钮 -->
+  <view class="floating-actions">
+    <view wx:if="{{showBatchMenu}}" class="fab-batch" bindtap="clearSelection">
+      <text class="fab-icon">×</text>
+    </view>
+    <view class="fab-create" bindtap="goToCreate">
+      <text class="fab-icon">+</text>
+    </view>
+  </view>
+</view>

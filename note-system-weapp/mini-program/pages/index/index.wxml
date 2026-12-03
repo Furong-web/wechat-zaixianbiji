@@ -1,0 +1,165 @@
+<!-- 自律小筑 - 首页 -->
+<view class="index-page">
+  <!-- 顶部渐变背景 -->
+  <view class="bg-gradient"></view>
+
+  <!-- 品牌区 -->
+  <view class="brand-area">
+    <text class="brand-title">自律小筑</text>
+    <text class="brand-subtitle">打卡自律、收纳日程、随程计划</text>
+  </view>
+
+  <!-- 日历卡片 -->
+  <view class="calendar-card card">
+    <!-- 月份标题 -->
+    <view class="calendar-header">
+      <view class="month-arrow" bindtap="prevMonth">
+        <text class="arrow-text">←</text>
+      </view>
+      <text class="month-title">{{currentYear}}年{{currentMonth}}月</text>
+      <view class="month-arrow" bindtap="nextMonth">
+        <text class="arrow-text">→</text>
+      </view>
+    </view>
+
+    <!-- 星期头 -->
+    <view class="weekday-row">
+      <text wx:for="{{weekHeaders}}" wx:key="*this" class="weekday-item">{{item}}</text>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="date-grid">
+      <view
+        wx:for="{{calendarDays}}"
+        wx:key="index"
+        class="date-cell {{item.isCurrentMonth ? '' : 'date-other-month'}} {{item.isToday ? 'date-today' : ''}} {{item.isSelected ? 'date-selected' : ''}} {{item.isChecked ? 'date-checked' : ''}}"
+        data-day="{{item}}"
+        data-ismonth="{{item.isCurrentMonth}}"
+        bindtap="onDayTap"
+      >
+        <text class="date-num {{item.isToday ? 'date-today-text' : ''}}">{{item.day}}</text>
+      </view>
+    </view>
+
+    <!-- 今日打卡状态 -->
+    <view class="checkin-status">
+      <view wx:if="{{isCheckedIn}}" class="checkin-done">
+        <text class="checkin-icon">✓</text>
+        <text class="checkin-text">今日已打卡 · {{todayDateStr}}</text>
+      </view>
+      <view wx:else class="checkin-undone">
+        <text class="checkin-text-undo">今日未打卡</text>
+        <button class="checkin-btn" bindtap="handleCheckin">立即打卡</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计卡片区 2x2网格 -->
+  <view class="stats-grid">
+    <!-- 左上：打卡统计 -->
+    <view class="stat-card stat-card-blue" bindtap="goToCheckinStats">
+      <text class="stat-label">打卡统计</text>
+      <text class="stat-value">{{stats.totalCheckins}}</text>
+      <text class="stat-sub">累计打卡次数</text>
+      <!-- CSS模拟趋势折线 -->
+      <view class="mini-chart">
+        <view class="bar bar-1"></view>
+        <view class="bar bar-2"></view>
+        <view class="bar bar-3"></view>
+        <view class="bar bar-4"></view>
+        <view class="bar bar-5"></view>
+        <view class="bar bar-6"></view>
+        <view class="bar bar-7"></view>
+      </view>
+    </view>
+
+    <!-- 右上：随程计划 -->
+    <view class="stat-card stat-card-pink" bindtap="goToJourney">
+      <view class="stat-icon-row">
+        <text class="stat-heart">📋</text>
+      </view>
+      <text class="stat-value">{{stats.planCount}}</text>
+      <text class="stat-sub">随程计划</text>
+    </view>
+
+    <!-- 左下：连续天数 -->
+    <view class="stat-card stat-card-green" bindtap="goToStreakDetail">
+      <view class="stat-icon-row">
+        <text class="stat-check">✓✓</text>
+      </view>
+      <text class="stat-value">{{stats.streak}}</text>
+      <text class="stat-sub">连续打卡天数</text>
+    </view>
+
+    <!-- 右下：数据概览 -->
+    <view class="stat-card stat-card-orange" bindtap="goToDistribution">
+      <view class="chart-header">
+        <text class="stat-label">数据概览</text>
+        <view class="chart-switcher">
+          <text class="chart-switch-item {{chartType === 'bar' ? 'chart-switch-active' : ''}}" data-type="bar" bindtap="switchChartType">柱</text>
+          <text class="chart-switch-item {{chartType === 'line' ? 'chart-switch-active' : ''}}" data-type="line" bindtap="switchChartType">线</text>
+          <text class="chart-switch-item {{chartType === 'pie' ? 'chart-switch-active' : ''}}" data-type="pie" bindtap="switchChartType">饼</text>
+        </view>
+      </view>
+      <view wx:if="{{chartType === 'bar'}}" class="bar-chart">
+        <view wx:for="{{chartData}}" wx:key="label" class="bchart-bar" style="height:{{item.value * 8}}rpx;"></view>
+      </view>
+      <view wx:elif="{{chartType === 'line'}}" class="line-chart">
+        <view class="line-path"></view>
+        <view wx:for="{{chartData}}" wx:key="label" class="line-point" style="left:{{index * 14 + 5}}%; bottom:{{item.value * 8}}rpx;"></view>
+      </view>
+      <view wx:else class="pie-chart">
+        <view class="pie-container"></view>
+      </view>
+      <text class="stat-sub">近期打卡分布</text>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-hint">
+    <text class="hint-text">本地安全存储 · 数据仅保存在您的设备上</text>
+  </view>
+
+  <!-- 每日打卡弹窗 -->
+  <van-popup 
+    show="{{showCheckinModal}}" 
+    position="center" 
+    round 
+    closeable
+    custom-style="background: #FFFFFF; border-radius: 32rpx; width: 600rpx; padding:31rpx;"
+    bindclose="closeCheckinModal"
+  >
+    <view class="checkin-modal">
+      <view class="modal-icon">
+        <text class="icon-text">⏰</text>
+      </view>
+      <text class="modal-title">每日打卡提醒</text>
+      <text class="modal-content">今天还没有打卡哦，快来记录你的自律时刻吧！</text>
+      <view class="modal-buttons">
+        <button class="modal-btn-cancel" bindtap="closeCheckinModal">稍后提醒</button>
+        <button class="modal-btn-confirm" bindtap="handleModalCheckin">立即打卡</button>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 每日肯定语弹窗 -->
+  <van-popup 
+    show="{{showAffirmationModal}}" 
+    position="center" 
+    round 
+    closeable
+    custom-style="background: #FFFFFF; border-radius: 32rpx; width: 600rpx; padding:31rpx;"
+    bindclose="closeAffirmation"
+  >
+    <view class="affirmation-modal">
+      <view class="affirmation-icon">
+        <text class="icon-text">✨</text>
+      </view>
+      <text class="affirmation-title">每日肯定语</text>
+      <text class="affirmation-content">{{affirmationText}}</text>
+      <view class="affirmation-buttons">
+        <button class="affirmation-btn" bindtap="closeAffirmation">继续前进</button>
+      </view>
+    </view>
+  </van-popup>
+</view>

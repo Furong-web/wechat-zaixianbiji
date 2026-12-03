@@ -1,0 +1,86 @@
+<!-- pages/register/register.wxml -->
+<van-toast id="van-toast" />
+
+<view class="register-page">
+  <!-- 右上角光晕 -->
+  <view class="bg-glow"></view>
+
+  <!-- 品牌区 -->
+  <view class="brand-area">
+    <view class="logo-wrapper">
+      <text class="logo-emoji">📒</text>
+    </view>
+    <text class="app-name">自律小筑</text>
+    <text class="app-slogan">创建您的账户</text>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="form-card">
+    <view class="form-group">
+      <text class="form-label">用户名</text>
+      <input
+        class="form-input {{formErrors.username ? 'input-error' : ''}}"
+        type="text"
+        placeholder="请输入用户名（至少3位）"
+        placeholder-class="input-placeholder"
+        value="{{username}}"
+        data-field="username"
+        bindinput="handleInput"
+      />
+      <text class="error-text" wx:if="{{formErrors.username}}">{{formErrors.username}}</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">邮箱</text>
+      <input
+        class="form-input {{formErrors.email ? 'input-error' : ''}}"
+        type="text"
+        placeholder="请输入邮箱"
+        placeholder-class="input-placeholder"
+        value="{{email}}"
+        data-field="email"
+        bindinput="handleInput"
+      />
+      <text class="error-text" wx:if="{{formErrors.email}}">{{formErrors.email}}</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">密码</text>
+      <input
+        class="form-input {{formErrors.password ? 'input-error' : ''}}"
+        type="password"
+        placeholder="请输入密码（至少6位）"
+        placeholder-class="input-placeholder"
+        value="{{password}}"
+        data-field="password"
+        bindinput="handleInput"
+      />
+      <text class="error-text" wx:if="{{formErrors.password}}">{{formErrors.password}}</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">确认密码</text>
+      <input
+        class="form-input {{formErrors.confirmPassword ? 'input-error' : ''}}"
+        type="password"
+        placeholder="请再次输入密码"
+        placeholder-class="input-placeholder"
+        value="{{confirmPassword}}"
+        data-field="confirmPassword"
+        bindinput="handleInput"
+      />
+      <text class="error-text" wx:if="{{formErrors.confirmPassword}}">{{formErrors.confirmPassword}}</text>
+    </view>
+
+    <button class="primary-btn" bindtap="handleSubmit">注 册</button>
+
+    <view class="link-area">
+      <text class="body-text">已有账户？</text>
+      <text class="link-text" bindtap="goToLogin">立即登录</text>
+    </view>
+  </view>
+
+  <view class="agreement-msg">
+    <text class="assist-text">注册即表示同意用户协议和隐私政策</text>
+  </view>
+</view>

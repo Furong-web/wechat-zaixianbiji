@@ -1,0 +1,69 @@
+<!-- 自律小筑 - 随缘心情 -->
+<view class="mood-page">
+  <!-- 随机名言 -->
+  <view class="quote-card card">
+    <text class="quote-mark">"</text>
+    <text class="quote-text">{{quote}}</text>
+    <view class="quote-refresh" bindtap="randomQuote">
+      <text class="refresh-text">换一句</text>
+    </view>
+  </view>
+
+  <!-- 今日心情 -->
+  <view class="today-card card">
+    <text class="section-title">今日心情</text>
+
+    <view wx:if="{{todayMood}}" class="today-result">
+      <text class="today-emoji">{{todayMood.emoji}}</text>
+      <text wx:if="{{todayMood.note}}" class="today-note">{{todayMood.note}}</text>
+      <text class="today-label">今日已记录</text>
+    </view>
+
+    <view wx:else class="emoji-picker">
+      <text class="picker-hint">点击选择今天的心情：</text>
+      <view class="emoji-row">
+        <view
+          wx:for="{{emojis}}"
+          wx:key="emoji"
+          class="emoji-item {{selectedEmoji === item.emoji ? 'emoji-selected' : ''}}"
+          data-emoji="{{item.emoji}}"
+          data-label="{{item.label}}"
+          bindtap="selectEmoji"
+        >
+          <text class="emoji-icon">{{item.emoji}}</text>
+          <text class="emoji-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{selectedEmoji}}" class="mood-input-area">
+        <textarea
+          class="mood-input"
+          placeholder="说点什么吧（可选）..."
+          value="{{moodNote}}"
+          bindinput="onNoteInput"
+          maxlength="200"
+        ></textarea>
+        <button class="mood-save-btn" bindtap="saveMood">记录心情</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史心情 -->
+  <view wx:if="{{historyMoods.length > 0}}" class="history-card card">
+    <text class="section-title">心情记录</text>
+    <view wx:for="{{historyMoods}}" wx:key="id" class="history-item">
+      <text class="history-emoji">{{item.emoji}}</text>
+      <view class="history-info">
+        <text class="history-date">{{formatDate(item.date)}} {{formatTime(item.date)}}</text>
+        <text wx:if="{{item.note}}" class="history-note">{{item.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="empty-icon">💭</text>
+    <text class="empty-title">还没有历史心情记录</text>
+    <text wx:if="{{todayMood}}" class="empty-desc">今天的心情已经记录，继续记录明天的好心情吧</text>
+    <text wx:else class="empty-desc">每天记录一下心情吧</text>
+  </view>
+</view>

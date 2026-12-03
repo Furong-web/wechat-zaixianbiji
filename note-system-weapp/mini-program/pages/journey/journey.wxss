@@ -1,0 +1,231 @@
+/* 随程页面样式 */
+
+.journey-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0F4F8 0%, #E6EEF5 100%);
+  display: flex;
+  flex-direction: column;
+  padding-top: 60rpx;
+}
+
+/* ===== 顶部月份切换区 ===== */
+.month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 40rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+  margin-top: 20rpx;
+}
+
+.month-arrow {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+/* 月份标题区域 */
+.month-title-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* 今天按钮 */
+.month-today-btn {
+  padding: 4rpx 12rpx;
+  background: #007BFF;
+  border-radius: 20rpx;
+}
+
+.month-today-text {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* ===== 星期轴 ===== */
+.weekday-row {
+  display: flex;
+  background: #FFFFFF;
+  padding: 16rpx 0 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  margin-top: 4rpx;
+}
+
+.weekday-item {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  padding-bottom: 8rpx;
+}
+
+.weekday-normal {
+  color: #CCCCCC;
+  font-weight: 500;
+}
+
+.weekday-today {
+  color: #007BFF;
+  font-weight: bold;
+  border-bottom: 6rpx solid #007BFF;
+  padding-bottom: 2rpx;
+}
+
+/* ===== 时间轴可滚动区域 ===== */
+.timeline-scroll {
+  flex: 1;
+  padding: 0 32rpx;
+}
+
+.timeline-list {
+  position: relative;
+  padding-left: 100rpx;
+}
+
+/* 左侧虚线 */
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 56rpx;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2rpx dashed #E0E0E0;
+}
+
+/* ===== 单条时间轴项 ===== */
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 32rpx;
+}
+
+/* 左侧日期区 */
+.timeline-left {
+  position: relative;
+  width: 80rpx;
+  margin-left: -100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #007BFF;
+  margin-bottom: 8rpx;
+  z-index: 1;
+}
+
+.timeline-day {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #999999;
+}
+
+/* 右侧卡片 */
+.timeline-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  padding: 32rpx 40rpx;
+  margin-left: 24rpx;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: center;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+  display: block;
+}
+
+.card-desc {
+  font-size: 28rpx;
+  color: #666666;
+  font-weight: 400;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.card-arrow {
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  padding: 120rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #AAAAAA;
+}
+
+/* ===== 底部留白 ===== */
+.timeline-bottom {
+  height: 160rpx;
+}
+
+/* ===== 浮动添加按钮 ===== */
+.fab-button {
+  position: fixed;
+  bottom: 160rpx;
+  right: 80rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: #007BFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 123, 255, 0.35);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* ===== 弹窗 ===== */
+.popup-content {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.popup-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+  text-align: center;
+  display: block;
+}
+
+.popup-buttons {
+  padding: 0 16rpx;
+}

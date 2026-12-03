@@ -1,0 +1,130 @@
+<!-- 随程 - 时间轴计划页 -->
+<view class="journey-page">
+
+  <!-- 顶部月份切换区 -->
+  <view class="month-bar">
+    <view class="month-arrow" bindtap="goBack">
+      <van-icon name="arrow-left" size="20px" color="#1A1A1A" />
+    </view>
+    <view class="month-title-area">
+      <text class="month-title">{{currentYear}}年{{currentMonth}}月</text>
+      <view wx:if="{{currentYear !== todayYear || currentMonth !== todayMonth}}" class="month-today-btn" bindtap="goToday">
+        <text class="month-today-text">今天</text>
+      </view>
+    </view>
+    <view class="month-arrow" bindtap="nextMonth">
+      <van-icon name="arrow" size="20px" color="#1A1A1A" />
+    </view>
+  </view>
+
+  <!-- 星期轴 -->
+  <view class="weekday-row">
+    <text
+      wx:for="{{weekHeaders}}"
+      wx:for-index="idx"
+      wx:key="*this"
+      class="weekday-item {{idx === todayWeekday ? 'weekday-today' : 'weekday-normal'}}"
+    >{{item}}</text>
+  </view>
+
+  <!-- 时间轴+计划卡片列表（可滚动区域） -->
+  <scroll-view class="timeline-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="timeline-list">
+      <block wx:for="{{plans}}" wx:for-item="plan" wx:key="id">
+        <view class="timeline-item">
+          <!-- 左侧日期圆点列 -->
+          <view class="timeline-left">
+            <view class="timeline-dot"></view>
+            <text class="timeline-day">{{plan.date}}</text>
+          </view>
+          <!-- 右侧内容卡片 -->
+          <view class="timeline-card" data-id="{{plan.id}}" bindtap="toggleExpand">
+            <view class="card-content">
+              <text class="card-title">{{plan.title}}</text>
+              <text wx:if="{{plan.desc}}" class="card-desc {{plan.expanded ? '' : 'card-desc-collapsed'}}">{{plan.desc}}</text>
+              <view wx:if="{{plan.expanded}}" class="card-detail">
+                <view class="detail-actions">
+                  <button class="detail-btn" data-id="{{plan.id}}" catchtap="viewPlanDetail">查看详情</button>
+                </view>
+              </view>
+            </view>
+            <view class="card-arrow">
+              <van-icon name="{{plan.expanded ? 'arrow-up' : 'arrow-down'}}" size="14px" color="#CCCCCC" />
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 空状态 -->
+      <view wx:if="{{plans.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无计划，点击右下角 + 添加</text>
+      </view>
+
+      <!-- 底部留白 -->
+      <view class="timeline-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 浮动添加按钮（FAB） -->
+  <view class="fab-button" bindtap="showAddPopup">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- 添加计划弹窗 -->
+  <van-popup
+    show="{{showPopup}}"
+    position="bottom"
+    round
+    custom-style="padding: 32rpx; background: #FFFFFF; border-radius: 24rpx 24rpx 0 0;"
+    closeable
+    bind:close="hideAddPopup"
+  >
+    <view class="popup-content">
+      <text class="popup-title">添加计划</text>
+
+      <van-field
+        value="{{newTitle}}"
+        placeholder="输入计划标题"
+        border="{{true}}"
+        bind:input="onTitleInput"
+        custom-style="margin-top: 24rpx; border-radius: 12rpx;"
+        clearable
+      />
+
+      <van-field
+        value="{{newDesc}}"
+        placeholder="输入计划描述"
+        border="{{true}}"
+        bind:input="onDescInput"
+        custom-style="margin-top: 16rpx; border-radius: 12rpx;"
+        clearable
+      />
+
+      <view class="popup-buttons">
+        <van-button round block color="#007BFF" bindtap="addPlan" custom-style="margin-top: 24rpx;">确认添加</van-button>
+        <van-button round block plain color="#999999" bindtap="hideAddPopup" custom-style="margin-top: 12rpx;">取消</van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 计划详情弹窗 -->
+  <van-popup
+    show="{{showDetailPopup}}"
+    position="center"
+    round
+    closeable
+    bind:close="closeDetailPopup"
+    custom-style="background: #FFFFFF; border-radius: 24rpx; width: 600rpx; padding: 40rpx;"
+  >
+    <view class="detail-popup">
+      <text class="detail-title">{{selectedPlan ? selectedPlan.title : ''}}</text>
+      <text wx:if="{{selectedPlan && selectedPlan.desc}}" class="detail-desc">{{selectedPlan.desc}}</text>
+      <text wx:else class="detail-desc">暂无描述</text>
+      <view class="detail-meta">
+        <text class="detail-date">{{selectedPlan ? selectedPlan.date : ''}}</text>
+      </view>
+      <button class="detail-close-btn" bindtap="closeDetailPopup">关闭</button>
+    </view>
+  </van-popup>
+
+</view>

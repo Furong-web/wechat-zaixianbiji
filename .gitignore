@@ -1,0 +1,10 @@
+node_modules/
+miniprogram_npm/
+.env
+.env.local
+.env.*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*_20260608_*

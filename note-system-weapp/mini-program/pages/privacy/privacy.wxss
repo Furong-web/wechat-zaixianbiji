@@ -1,0 +1,64 @@
+/* 隐私政策页面样式 */
+.privacy-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 政策标题区 */
+.privacy-header {
+  padding: 48rpx 48rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.privacy-title {
+  font-size: 46rpx;
+  color: #333333;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.privacy-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 政策内容滚动区 */
+.privacy-content {
+  flex: 1;
+  padding: 48rpx 48rpx;
+}
+
+/* 政策章节 */
+.privacy-section {
+  margin-bottom: 48rpx;
+}
+
+.privacy-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.section-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* 页脚按钮 */
+.privacy-footer {
+  padding: 0 48rpx 48rpx;
+}

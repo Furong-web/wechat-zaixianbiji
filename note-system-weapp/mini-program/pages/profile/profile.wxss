@@ -1,0 +1,579 @@
+/* 自律小筑 - 我的页面 */
+
+.profile-page {
+  background: #F8FAFC;
+  min-height: 100vh;
+  padding: 20rpx 28rpx 60rpx;
+}
+
+/* 品牌区 */
+.brand-area {
+  text-align: center;
+  padding: 40rpx 0 32rpx;
+}
+
+.brand-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1F2937;
+  margin-bottom: 10rpx;
+}
+
+.brand-sub {
+  font-size: 26rpx;
+  color: #6B7280;
+}
+
+/* 登录入口卡片 */
+.login-entry-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36rpx 28rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #E8F4FD, #FFFFFF);
+  border: 2rpx solid #E0F0FF;
+}
+
+.login-entry-left {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-placeholder {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #E8F4FD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.avatar-placeholder.large {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.login-entry-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-entry-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 6rpx;
+}
+
+.login-entry-sub {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 已登录用户信息 */
+.user-info-card {
+  padding: 32rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.user-detail {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+}
+
+.user-phone {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 6rpx;
+}
+
+.user-login-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.logout-btn {
+  text-align: center;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.logout-text {
+  font-size: 28rpx;
+  color: #EF4444;
+}
+
+/* 统计卡片 */
+.stats-card {
+  margin-bottom: 20rpx;
+}
+
+.stats-card .section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1D29;
+  margin-bottom: 20rpx;
+}
+
+.stats-grid {
+  display: flex;
+  gap: 12rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 8rpx;
+  background: #F8FAFC;
+  border-radius: 12rpx;
+}
+
+.stat-val {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #3B82F6;
+  line-height: 1.3;
+}
+
+.stat-val.blue {
+  color: #3B82F6;
+}
+
+.stat-val.green {
+  color: #10B981;
+}
+
+.stat-lbl {
+  display: block;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+}
+
+/* 菜单 */
+.menu-card {
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 28rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item.danger {
+  border-bottom: none;
+}
+
+.menu-name {
+  font-size: 28rpx;
+  color: #374151;
+}
+
+.danger-text {
+  color: #EF4444;
+}
+
+.menu-arrow {
+  font-size: 26rpx;
+  color: #D1D5DB;
+}
+
+/* 版本 */
+.version-info {
+  text-align: center;
+  padding: 48rpx 0;
+}
+
+.ver-text {
+  display: block;
+  font-size: 24rpx;
+  color: #D1D5DB;
+  margin-bottom: 8rpx;
+}
+
+.ver-sub {
+  font-size: 22rpx;
+  color: #D1D5DB;
+}
+
+/* 导出历史弹窗 */
+.history-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.history-modal {
+  width: 100%;
+  max-height: 85vh;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 0 0 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+  flex-shrink: 0;
+}
+
+.history-back {
+  font-size: 28rpx;
+  color: #3B82F6;
+  width: 120rpx;
+}
+
+.history-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+  flex: 1;
+  text-align: center;
+}
+
+.history-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  width: 120rpx;
+  justify-content: flex-end;
+}
+
+.history-clear {
+  font-size: 26rpx;
+  color: #EF4444;
+}
+
+.history-close {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  padding: 0 8rpx;
+}
+
+.history-list {
+  flex: 1;
+  max-height: 70vh;
+  padding: 0 24rpx;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.history-empty-text {
+  font-size: 28rpx;
+  color: #9CA3AF;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #F9FAFB;
+}
+
+.history-item-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  margin-right: 24rpx;
+}
+
+.history-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.icon-btn {
+  min-width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #6B7280;
+  background: transparent;
+  padding: 0 4rpx;
+}
+
+.icon-btn:active {
+  background: #F3F4F6;
+}
+
+.icon-btn.del:active {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+/* 分享按钮使用 button 组件，重置原生样式 */
+.share-btn {
+  margin: 0;
+  border: none;
+  outline: none;
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.share-btn:active {
+  background: #F3F4F6;
+}
+
+.history-item-icon {
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.file-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 8rpx;
+  font-size: 18rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  background: #9CA3AF;
+}
+
+.file-icon.word { background: #3B82F6; }
+.file-icon.md { background: #10B981; }
+.file-icon.txt { background: #F59E0B; }
+.file-icon.json { background: #8B5CF6; }
+
+.history-item-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.history-item-name {
+  display: block;
+  font-size: 26rpx;
+  color: #1F2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.history-item-meta {
+  display: block;
+  font-size: 20rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* 内容预览弹框 */
+.preview-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-modal {
+  width: 85%;
+  max-height: 80vh;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+  flex-shrink: 0;
+}
+
+.preview-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.preview-close {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  padding: 0 8rpx;
+}
+
+.preview-scroll {
+  flex: 1;
+  max-height: 60vh;
+  padding: 28rpx 32rpx;
+}
+
+.preview-text {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.preview-footer {
+  padding: 20rpx 32rpx;
+  border-top: 1rpx solid #F3F4F6;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.preview-copy-btn {
+  font-size: 28rpx;
+  color: #3B82F6;
+  font-weight: 500;
+}
+
+/* 分享弹窗 */
+.share-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.share-modal {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 0 0 60rpx 0;
+}
+
+.share-modal-header {
+  text-align: center;
+  padding: 32rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.share-modal-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.share-modal-body {
+  padding: 32rpx 40rpx;
+}
+
+.share-options {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+}
+
+.share-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.share-option-btn::after {
+  border: none;
+}
+
+.share-option-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+}
+
+.share-option-btn:active .share-option-icon {
+  background: #E5E7EB;
+}
+
+.share-option-label {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.share-modal-footer {
+  text-align: center;
+  padding: 20rpx 32rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+
+.share-cancel-btn {
+  display: block;
+  font-size: 28rpx;
+  color: #6B7280;
+  padding: 16rpx 0;
+}
